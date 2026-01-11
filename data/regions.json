@@ -1,0 +1,52 @@
+{
+  "regions": [
+    {
+      "id": "darkwood_forest",
+      "name": "Darkwood Forest",
+      "description": "Ancient woods shrouded in perpetual twilight, where twisted trees harbor fey creatures and prowling beasts",
+      "encounterTypes": ["beasts", "fey", "undead"]
+    },
+    {
+      "id": "iron_mountains",
+      "name": "Iron Mountains",
+      "description": "Treacherous peaks where the air is thin and giants make their homes among the craggy cliffs",
+      "encounterTypes": ["giants", "dragons", "elementals"]
+    },
+    {
+      "id": "shadowfen_swamp",
+      "name": "Shadowfen Swamp",
+      "description": "A murky wetland where mist clings to stagnant waters and strange creatures lurk beneath the surface",
+      "encounterTypes": ["lizardfolk", "hags", "aberrations", "undead"]
+    },
+    {
+      "id": "crimson_desert",
+      "name": "Crimson Desert",
+      "description": "An endless expanse of scorching red sands, home to fire elementals and desperate bandits",
+      "encounterTypes": ["elementals", "monstrosities", "humanoids"]
+    },
+    {
+      "id": "frostpeak_tundra",
+      "name": "Frostpeak Tundra",
+      "description": "A frozen wasteland of ice and snow, where only the hardiest creatures survive the eternal winter",
+      "encounterTypes": ["beasts", "giants", "dragons"]
+    },
+    {
+      "id": "undermountain_depths",
+      "name": "Undermountain Depths",
+      "description": "A vast underground labyrinth of tunnels and caverns, filled with darkness and ancient secrets",
+      "encounterTypes": ["drow", "aberrations", "oozes", "underdark creatures"]
+    },
+    {
+      "id": "cursed_ruins",
+      "name": "Cursed Ruins",
+      "description": "The crumbling remains of an ancient temple, where restless spirits and dark magic still linger",
+      "encounterTypes": ["undead", "constructs", "fiends"]
+    },
+    {
+      "id": "coastal_cliffs",
+      "name": "Coastal Cliffs",
+      "description": "Rocky shoreline where crashing waves meet towering cliffs, patrolled by pirates and sea creatures",
+      "encounterTypes": ["pirates", "sahuagin", "sea monsters", "beasts"]
+    }
+  ]
+}

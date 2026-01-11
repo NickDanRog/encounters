@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Encounter Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>D&D Random Encounter Generator</h1>
+            <p class="subtitle">Generate balanced encounters for your D&D 5e adventures</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="region-select">Region</label>
+                    <select id="region-select">
+                        <option value="">-- Select a Region --</option>
+                    </select>
+                    <p class="region-description" id="region-description"></p>
+                </div>
+
+                <div class="party-inputs">
+                    <div class="input-group">
+                        <label for="party-size">Party Size</label>
+                        <input type="number" id="party-size" min="1" max="8" value="4">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="party-level">Party Level</label>
+                        <input type="number" id="party-level" min="1" max="20" value="5">
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="generate-button">Generate Encounter</button>
+            </section>
+
+            <section class="output-section" id="output-section" style="display: none;">
+                <h2>Generated Encounter</h2>
+
+                <div class="encounter-header">
+                    <h3 id="encounter-name"></h3>
+                    <span class="difficulty-badge" id="difficulty-badge"></span>
+                </div>
+
+                <div class="encounter-flavor" id="encounter-flavor"></div>
+
+                <div class="monsters-section">
+                    <h4>Monsters</h4>
+                    <ul id="monsters-list"></ul>
+                </div>
+
+                <div class="encounter-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total XP:</span>
+                        <span id="total-xp">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Adjusted XP:</span>
+                        <span id="adjusted-xp">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Based on D&D 5e encounter building guidelines (DMG p.82)</p>
+        </footer>
+    </div>
+
+    <script src="utils/difficulty-calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

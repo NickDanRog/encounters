@@ -1,0 +1,684 @@
+{
+  "encounters": [
+    {
+      "id": "enc_001",
+      "name": "Wolf Pack Ambush",
+      "region": "darkwood_forest",
+      "monsters": [
+        {
+          "name": "Wolf",
+          "cr": 0.25,
+          "count": { "min": 2, "max": 6 }
+        }
+      ],
+      "minPartyLevel": 1,
+      "maxPartyLevel": 3,
+      "flavorText": "Yellow eyes gleam from the underbrush as hungry wolves encircle the party, their low growls echoing through the twisted trees.",
+      "tags": ["beasts", "common"]
+    },
+    {
+      "id": "enc_002",
+      "name": "Dire Wolf Alpha",
+      "region": "darkwood_forest",
+      "monsters": [
+        {
+          "name": "Dire Wolf",
+          "cr": 1,
+          "count": { "min": 1, "max": 2 }
+        },
+        {
+          "name": "Wolf",
+          "cr": 0.25,
+          "count": { "min": 2, "max": 4 }
+        }
+      ],
+      "minPartyLevel": 3,
+      "maxPartyLevel": 6,
+      "flavorText": "A massive dire wolf, scarred from countless battles, leads its pack through the shadows. Its presence commands respect and fear.",
+      "tags": ["beasts", "uncommon"]
+    },
+    {
+      "id": "enc_003",
+      "name": "Goblin Raiders",
+      "region": "darkwood_forest",
+      "monsters": [
+        {
+          "name": "Goblin",
+          "cr": 0.25,
+          "count": { "min": 4, "max": 8 }
+        },
+        {
+          "name": "Goblin Boss",
+          "cr": 1,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 1,
+      "maxPartyLevel": 4,
+      "flavorText": "Cackling laughter fills the air as a band of goblins emerges from the forest, brandishing crude weapons and looking for easy prey.",
+      "tags": ["humanoids", "common"]
+    },
+    {
+      "id": "enc_004",
+      "name": "Dryad's Grove Guardian",
+      "region": "darkwood_forest",
+      "monsters": [
+        {
+          "name": "Dryad",
+          "cr": 1,
+          "count": { "min": 1, "max": 1 }
+        },
+        {
+          "name": "Awakened Tree",
+          "cr": 2,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 3,
+      "maxPartyLevel": 6,
+      "flavorText": "An ethereal dryad emerges from an ancient oak, flanked by towering trees that creak and groan as they animate to defend their home.",
+      "tags": ["fey", "uncommon"]
+    },
+    {
+      "id": "enc_005",
+      "name": "Werewolf Pack",
+      "region": "darkwood_forest",
+      "monsters": [
+        {
+          "name": "Werewolf",
+          "cr": 3,
+          "count": { "min": 2, "max": 4 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 9,
+      "flavorText": "Howls pierce the night as lycanthropes stalk through the forest, their eyes reflecting moonlight with an unholy gleam.",
+      "tags": ["shapeshifters", "rare"]
+    },
+    {
+      "id": "enc_006",
+      "name": "Mountain Goat Stampede",
+      "region": "iron_mountains",
+      "monsters": [
+        {
+          "name": "Goat",
+          "cr": 0,
+          "count": { "min": 6, "max": 12 }
+        }
+      ],
+      "minPartyLevel": 1,
+      "maxPartyLevel": 2,
+      "flavorText": "A sudden rockslide startles a herd of mountain goats, sending them charging down the narrow mountain path in a panic.",
+      "tags": ["beasts", "common"]
+    },
+    {
+      "id": "enc_007",
+      "name": "Ogre Bandits",
+      "region": "iron_mountains",
+      "monsters": [
+        {
+          "name": "Ogre",
+          "cr": 2,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 3,
+      "maxPartyLevel": 7,
+      "flavorText": "Brutish ogres block the mountain pass, demanding tribute from all who wish to cross their territory.",
+      "tags": ["giants", "common"]
+    },
+    {
+      "id": "enc_008",
+      "name": "Hill Giant Patrol",
+      "region": "iron_mountains",
+      "monsters": [
+        {
+          "name": "Hill Giant",
+          "cr": 5,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 10,
+      "flavorText": "The ground trembles as enormous hill giants lumber through their mountain domain, carrying massive clubs and sacks of stolen goods.",
+      "tags": ["giants", "uncommon"]
+    },
+    {
+      "id": "enc_009",
+      "name": "Stone Giant Hurlers",
+      "region": "iron_mountains",
+      "monsters": [
+        {
+          "name": "Stone Giant",
+          "cr": 7,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 7,
+      "maxPartyLevel": 12,
+      "flavorText": "Towering stone giants hurl boulders with frightening accuracy from their perches high among the mountain peaks.",
+      "tags": ["giants", "rare"]
+    },
+    {
+      "id": "enc_010",
+      "name": "Young Red Dragon's Lair",
+      "region": "iron_mountains",
+      "monsters": [
+        {
+          "name": "Young Red Dragon",
+          "cr": 10,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 8,
+      "maxPartyLevel": 14,
+      "flavorText": "Smoke rises from a cave entrance as a young red dragon emerges, its scales gleaming like molten metal in the sunlight.",
+      "tags": ["dragons", "rare"]
+    },
+    {
+      "id": "enc_011",
+      "name": "Giant Frog Pond",
+      "region": "shadowfen_swamp",
+      "monsters": [
+        {
+          "name": "Giant Frog",
+          "cr": 0.25,
+          "count": { "min": 2, "max": 4 }
+        }
+      ],
+      "minPartyLevel": 1,
+      "maxPartyLevel": 3,
+      "flavorText": "Enormous frogs croak from lily pads, their tongues lashing out at anything that moves too close to the murky water.",
+      "tags": ["beasts", "common"]
+    },
+    {
+      "id": "enc_012",
+      "name": "Lizardfolk Warriors",
+      "region": "shadowfen_swamp",
+      "monsters": [
+        {
+          "name": "Lizardfolk",
+          "cr": 0.5,
+          "count": { "min": 3, "max": 6 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 5,
+      "flavorText": "Reptilian warriors rise from the swamp waters, spears and shields ready to defend their tribal territory.",
+      "tags": ["humanoids", "common"]
+    },
+    {
+      "id": "enc_013",
+      "name": "Will-o'-Wisp Ambush",
+      "region": "shadowfen_swamp",
+      "monsters": [
+        {
+          "name": "Will-o'-Wisp",
+          "cr": 2,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 4,
+      "maxPartyLevel": 8,
+      "flavorText": "Eerie lights dance through the mist, luring the unwary deeper into the swamp where danger lurks beneath the surface.",
+      "tags": ["undead", "uncommon"]
+    },
+    {
+      "id": "enc_014",
+      "name": "Hag Coven",
+      "region": "shadowfen_swamp",
+      "monsters": [
+        {
+          "name": "Green Hag",
+          "cr": 3,
+          "count": { "min": 3, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 6,
+      "maxPartyLevel": 10,
+      "flavorText": "Three ancient hags cackle around a bubbling cauldron, their combined magic weaving dark enchantments through the swamp.",
+      "tags": ["fey", "rare"]
+    },
+    {
+      "id": "enc_015",
+      "name": "Shambling Mound Guardian",
+      "region": "shadowfen_swamp",
+      "monsters": [
+        {
+          "name": "Shambling Mound",
+          "cr": 5,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 9,
+      "flavorText": "A massive heap of rotting vegetation rises from the swamp, its form taking on a vaguely humanoid shape as it lumbers forward.",
+      "tags": ["plants", "uncommon"]
+    },
+    {
+      "id": "enc_016",
+      "name": "Desert Scorpion Nest",
+      "region": "crimson_desert",
+      "monsters": [
+        {
+          "name": "Giant Scorpion",
+          "cr": 3,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 4,
+      "maxPartyLevel": 8,
+      "flavorText": "The sand shifts as massive scorpions emerge from their burrows, stingers dripping with deadly venom.",
+      "tags": ["beasts", "common"]
+    },
+    {
+      "id": "enc_017",
+      "name": "Fire Elemental Manifestation",
+      "region": "crimson_desert",
+      "monsters": [
+        {
+          "name": "Fire Elemental",
+          "cr": 5,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 10,
+      "flavorText": "Flames coalesce into living beings of pure fire, their forms dancing and crackling as they sweep across the burning sands.",
+      "tags": ["elementals", "uncommon"]
+    },
+    {
+      "id": "enc_018",
+      "name": "Desert Bandit Ambush",
+      "region": "crimson_desert",
+      "monsters": [
+        {
+          "name": "Bandit",
+          "cr": 0.125,
+          "count": { "min": 6, "max": 10 }
+        },
+        {
+          "name": "Bandit Captain",
+          "cr": 2,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 5,
+      "flavorText": "Desperate outlaws emerge from behind dunes, their faces wrapped in cloth to protect against the scorching wind.",
+      "tags": ["humanoids", "common"]
+    },
+    {
+      "id": "enc_019",
+      "name": "Sand Wurm Attack",
+      "region": "crimson_desert",
+      "monsters": [
+        {
+          "name": "Purple Worm",
+          "cr": 15,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 12,
+      "maxPartyLevel": 18,
+      "flavorText": "The ground erupts as a colossal wurm bursts from beneath the sand, its circular maw lined with rows of deadly teeth.",
+      "tags": ["monstrosities", "rare"]
+    },
+    {
+      "id": "enc_020",
+      "name": "Dust Devil Swarm",
+      "region": "crimson_desert",
+      "monsters": [
+        {
+          "name": "Dust Mephit",
+          "cr": 0.5,
+          "count": { "min": 4, "max": 8 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 6,
+      "flavorText": "Whirlwinds of sand and dust take on mischievous forms, pelting travelers with grit and making breathing difficult.",
+      "tags": ["elementals", "common"]
+    },
+    {
+      "id": "enc_021",
+      "name": "Winter Wolf Pack",
+      "region": "frostpeak_tundra",
+      "monsters": [
+        {
+          "name": "Winter Wolf",
+          "cr": 3,
+          "count": { "min": 2, "max": 4 }
+        }
+      ],
+      "minPartyLevel": 4,
+      "maxPartyLevel": 8,
+      "flavorText": "Wolves with frost-white fur and breath like icy wind stalk through the snow, hunting for warm-blooded prey.",
+      "tags": ["beasts", "common"]
+    },
+    {
+      "id": "enc_022",
+      "name": "Yeti Ambush",
+      "region": "frostpeak_tundra",
+      "monsters": [
+        {
+          "name": "Yeti",
+          "cr": 3,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 4,
+      "maxPartyLevel": 8,
+      "flavorText": "Shaggy white shapes emerge from the blizzard, towering yetis with piercing eyes and paralyzing screams.",
+      "tags": ["monstrosities", "uncommon"]
+    },
+    {
+      "id": "enc_023",
+      "name": "Frost Giant Hunters",
+      "region": "frostpeak_tundra",
+      "monsters": [
+        {
+          "name": "Frost Giant",
+          "cr": 8,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 8,
+      "maxPartyLevel": 13,
+      "flavorText": "Massive giants wrapped in furs and wielding great axes trek through the frozen wasteland, hunting for sport and glory.",
+      "tags": ["giants", "uncommon"]
+    },
+    {
+      "id": "enc_024",
+      "name": "Young White Dragon",
+      "region": "frostpeak_tundra",
+      "monsters": [
+        {
+          "name": "Young White Dragon",
+          "cr": 6,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 6,
+      "maxPartyLevel": 10,
+      "flavorText": "A white dragon descends from icy peaks, its breath weapon freezing the very air as it seeks to expand its frozen domain.",
+      "tags": ["dragons", "rare"]
+    },
+    {
+      "id": "enc_025",
+      "name": "Ice Troll Marauders",
+      "region": "frostpeak_tundra",
+      "monsters": [
+        {
+          "name": "Troll",
+          "cr": 5,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 9,
+      "flavorText": "Hulking trolls with blue-tinged skin regenerate from wounds, their hunger driving them to attack anything that moves.",
+      "tags": ["giants", "uncommon"]
+    },
+    {
+      "id": "enc_026",
+      "name": "Giant Rat Swarm",
+      "region": "undermountain_depths",
+      "monsters": [
+        {
+          "name": "Giant Rat",
+          "cr": 0.125,
+          "count": { "min": 6, "max": 12 }
+        }
+      ],
+      "minPartyLevel": 1,
+      "maxPartyLevel": 3,
+      "flavorText": "Squeaking fills the darkness as dozens of rats with glowing red eyes swarm from cracks in the cavern walls.",
+      "tags": ["beasts", "common"]
+    },
+    {
+      "id": "enc_027",
+      "name": "Drow Scout Party",
+      "region": "undermountain_depths",
+      "monsters": [
+        {
+          "name": "Drow",
+          "cr": 0.25,
+          "count": { "min": 3, "max": 6 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 5,
+      "flavorText": "Dark elves emerge from the shadows, hand crossbows loaded with poisoned bolts as they patrol their underground domain.",
+      "tags": ["humanoids", "common"]
+    },
+    {
+      "id": "enc_028",
+      "name": "Gelatinous Cube Corridor",
+      "region": "undermountain_depths",
+      "monsters": [
+        {
+          "name": "Gelatinous Cube",
+          "cr": 2,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 3,
+      "maxPartyLevel": 7,
+      "flavorText": "A transparent cube of acidic jelly nearly fills the corridor, slowly digesting bones and equipment from previous victims.",
+      "tags": ["oozes", "uncommon"]
+    },
+    {
+      "id": "enc_029",
+      "name": "Duergar War Band",
+      "region": "undermountain_depths",
+      "monsters": [
+        {
+          "name": "Duergar",
+          "cr": 1,
+          "count": { "min": 4, "max": 7 }
+        }
+      ],
+      "minPartyLevel": 4,
+      "maxPartyLevel": 8,
+      "flavorText": "Gray dwarves in dark armor march through the tunnels, their ability to turn invisible making them deadly ambushers.",
+      "tags": ["humanoids", "uncommon"]
+    },
+    {
+      "id": "enc_030",
+      "name": "Mind Flayer Dominator",
+      "region": "undermountain_depths",
+      "monsters": [
+        {
+          "name": "Mind Flayer",
+          "cr": 7,
+          "count": { "min": 1, "max": 1 }
+        },
+        {
+          "name": "Intellect Devourer",
+          "cr": 2,
+          "count": { "min": 2, "max": 4 }
+        }
+      ],
+      "minPartyLevel": 7,
+      "maxPartyLevel": 12,
+      "flavorText": "An illithid's tentacles writhe as it projects psychic commands, while brain-like creatures scuttle at its feet.",
+      "tags": ["aberrations", "rare"]
+    },
+    {
+      "id": "enc_031",
+      "name": "Zombie Horde",
+      "region": "cursed_ruins",
+      "monsters": [
+        {
+          "name": "Zombie",
+          "cr": 0.25,
+          "count": { "min": 6, "max": 12 }
+        }
+      ],
+      "minPartyLevel": 1,
+      "maxPartyLevel": 4,
+      "flavorText": "Shambling corpses rise from the ancient burial grounds, their hollow moans echoing through crumbling halls.",
+      "tags": ["undead", "common"]
+    },
+    {
+      "id": "enc_032",
+      "name": "Skeleton Warriors",
+      "region": "cursed_ruins",
+      "monsters": [
+        {
+          "name": "Skeleton",
+          "cr": 0.25,
+          "count": { "min": 4, "max": 8 }
+        },
+        {
+          "name": "Minotaur Skeleton",
+          "cr": 2,
+          "count": { "min": 1, "max": 1 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 5,
+      "flavorText": "Animated bones clatter to life, led by the massive skeleton of a long-dead minotaur guardian.",
+      "tags": ["undead", "common"]
+    },
+    {
+      "id": "enc_033",
+      "name": "Wraith Haunting",
+      "region": "cursed_ruins",
+      "monsters": [
+        {
+          "name": "Wraith",
+          "cr": 5,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 9,
+      "flavorText": "Spectral figures drift through walls, their life-draining touch chilling to the very soul.",
+      "tags": ["undead", "rare"]
+    },
+    {
+      "id": "enc_034",
+      "name": "Animated Armor Guardians",
+      "region": "cursed_ruins",
+      "monsters": [
+        {
+          "name": "Animated Armor",
+          "cr": 1,
+          "count": { "min": 3, "max": 6 }
+        }
+      ],
+      "minPartyLevel": 3,
+      "maxPartyLevel": 6,
+      "flavorText": "Ancient suits of armor creak to life, their enchantments still functioning after centuries of waiting.",
+      "tags": ["constructs", "uncommon"]
+    },
+    {
+      "id": "enc_035",
+      "name": "Demon Incursion",
+      "region": "cursed_ruins",
+      "monsters": [
+        {
+          "name": "Shadow Demon",
+          "cr": 4,
+          "count": { "min": 1, "max": 3 }
+        }
+      ],
+      "minPartyLevel": 5,
+      "maxPartyLevel": 10,
+      "flavorText": "Dark shadows coalesce into demonic forms as the temple's ancient seals begin to fail.",
+      "tags": ["fiends", "rare"]
+    },
+    {
+      "id": "enc_036",
+      "name": "Pirate Boarding Party",
+      "region": "coastal_cliffs",
+      "monsters": [
+        {
+          "name": "Bandit",
+          "cr": 0.125,
+          "count": { "min": 6, "max": 10 }
+        },
+        {
+          "name": "Bandit Captain",
+          "cr": 2,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 6,
+      "flavorText": "Sea raiders clamber up the cliffs, cutlasses drawn and ready to plunder anything of value.",
+      "tags": ["humanoids", "common"]
+    },
+    {
+      "id": "enc_037",
+      "name": "Sahuagin Raiding Party",
+      "region": "coastal_cliffs",
+      "monsters": [
+        {
+          "name": "Sahuagin",
+          "cr": 0.5,
+          "count": { "min": 4, "max": 8 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 6,
+      "flavorText": "Fish-like humanoids surge from the waves, tridents gleaming as they launch a raid on surface dwellers.",
+      "tags": ["humanoids", "common"]
+    },
+    {
+      "id": "enc_038",
+      "name": "Giant Octopus Ambush",
+      "region": "coastal_cliffs",
+      "monsters": [
+        {
+          "name": "Giant Octopus",
+          "cr": 1,
+          "count": { "min": 1, "max": 2 }
+        }
+      ],
+      "minPartyLevel": 2,
+      "maxPartyLevel": 5,
+      "flavorText": "Massive tentacles reach up from the churning waters below, seeking to drag the unwary into the depths.",
+      "tags": ["beasts", "uncommon"]
+    },
+    {
+      "id": "enc_039",
+      "name": "Harpy Nest",
+      "region": "coastal_cliffs",
+      "monsters": [
+        {
+          "name": "Harpy",
+          "cr": 1,
+          "count": { "min": 3, "max": 6 }
+        }
+      ],
+      "minPartyLevel": 3,
+      "maxPartyLevel": 7,
+      "flavorText": "Winged creatures with women's faces and vulture bodies swoop from their cliff-side nests, singing their luring songs.",
+      "tags": ["monstrosities", "uncommon"]
+    },
+    {
+      "id": "enc_040",
+      "name": "Sea Hag and Minions",
+      "region": "coastal_cliffs",
+      "monsters": [
+        {
+          "name": "Sea Hag",
+          "cr": 2,
+          "count": { "min": 1, "max": 1 }
+        },
+        {
+          "name": "Merrow",
+          "cr": 2,
+          "count": { "min": 2, "max": 4 }
+        }
+      ],
+      "minPartyLevel": 4,
+      "maxPartyLevel": 8,
+      "flavorText": "A grotesque sea hag emerges from a tidal cave, commanding her aquatic ogre servants to attack.",
+      "tags": ["fey", "uncommon"]
+    }
+  ]
+}
