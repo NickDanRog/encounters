@@ -43,17 +43,25 @@
 
                 <div class="encounter-header">
                     <h3 id="encounter-name"></h3>
-                    <span class="difficulty-badge" id="difficulty-badge"></span>
+                    <div class="badge-container">
+                        <span class="type-badge" id="type-badge"></span>
+                        <span class="difficulty-badge" id="difficulty-badge" style="display: none;"></span>
+                    </div>
                 </div>
 
                 <div class="encounter-flavor" id="encounter-flavor"></div>
 
-                <div class="monsters-section">
+                <div class="monsters-section" id="monsters-section" style="display: none;">
                     <h4>Monsters</h4>
                     <ul id="monsters-list"></ul>
                 </div>
 
-                <div class="encounter-stats">
+                <div class="interaction-section" id="interaction-section" style="display: none;">
+                    <h4>Interaction Suggestions</h4>
+                    <ul id="interaction-list"></ul>
+                </div>
+
+                <div class="encounter-stats" id="encounter-stats" style="display: none;">
                     <div class="stat-item">
                         <span class="stat-label">Total XP:</span>
                         <span id="total-xp">0</span>

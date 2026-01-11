@@ -73,6 +73,22 @@ function onRegionChange(event) {
 }
 
 /**
+ * Randomly select encounter type with weighted probability
+ * @returns {string} 'hostile', 'neutral', or 'friendly'
+ */
+function selectEncounterType() {
+    const random = Math.random() * 100;
+
+    if (random < 60) {
+        return 'hostile';  // 60% chance
+    } else if (random < 85) {
+        return 'neutral';  // 25% chance
+    } else {
+        return 'friendly'; // 15% chance
+    }
+}
+
+/**
  * Main encounter generation function
  */
 function generateEncounter() {
@@ -96,38 +112,54 @@ function generateEncounter() {
         return;
     }
 
-    // Filter encounters by region and appropriate level
+    // Select encounter type with weighted probability
+    const encounterType = selectEncounterType();
+
+    // Filter encounters by TYPE, region, and appropriate level
     const validEncounters = encounters.filter(enc =>
+        enc.type === encounterType &&
         enc.region === regionId &&
         enc.minPartyLevel <= partyLevel &&
         enc.maxPartyLevel >= partyLevel
     );
 
     if (validEncounters.length === 0) {
-        alert('No encounters found for this region and level combination. Try a different region or level.');
+        alert(`No ${encounterType} encounters found for this region and level combination. Try a different region or level.`);
         return;
     }
 
     // Select random encounter from valid options
     const selectedEncounter = validEncounters[Math.floor(Math.random() * validEncounters.length)];
 
-    // Generate monster counts within defined ranges
-    const generatedMonsters = selectedEncounter.monsters.map(monster => ({
-        name: monster.name,
-        cr: monster.cr,
-        count: Math.floor(Math.random() * (monster.count.max - monster.count.min + 1)) + monster.count.min
-    }));
+    // Create encounter object based on type
+    if (selectedEncounter.type === 'hostile') {
+        // Generate monster counts within defined ranges
+        const generatedMonsters = selectedEncounter.monsters.map(monster => ({
+            name: monster.name,
+            cr: monster.cr,
+            count: Math.floor(Math.random() * (monster.count.max - monster.count.min + 1)) + monster.count.min
+        }));
 
-    // Calculate difficulty using D&D 5e rules
-    const difficulty = calculateEncounterDifficulty(generatedMonsters, partySize, partyLevel);
+        // Calculate difficulty using D&D 5e rules
+        const difficulty = calculateEncounterDifficulty(generatedMonsters, partySize, partyLevel);
 
-    // Create final encounter object
-    currentEncounter = {
-        name: selectedEncounter.name,
-        flavorText: selectedEncounter.flavorText,
-        monsters: generatedMonsters,
-        difficulty: difficulty
-    };
+        // Create hostile encounter object
+        currentEncounter = {
+            type: 'hostile',
+            name: selectedEncounter.name,
+            flavorText: selectedEncounter.flavorText,
+            monsters: generatedMonsters,
+            difficulty: difficulty
+        };
+    } else {
+        // Create friendly or neutral encounter object
+        currentEncounter = {
+            type: selectedEncounter.type,
+            name: selectedEncounter.name,
+            flavorText: selectedEncounter.flavorText,
+            interactionSuggestions: selectedEncounter.interactionSuggestions
+        };
+    }
 
     // Display the generated encounter
     displayEncounter();
@@ -146,26 +178,59 @@ function displayEncounter() {
     // Set encounter name
     document.getElementById('encounter-name').textContent = currentEncounter.name;
 
-    // Set difficulty badge
-    const difficultyBadge = document.getElementById('difficulty-badge');
-    difficultyBadge.textContent = currentEncounter.difficulty.tier;
-    difficultyBadge.className = `difficulty-badge ${currentEncounter.difficulty.tier.toLowerCase()}`;
+    // Set type badge (always shown)
+    const typeBadge = document.getElementById('type-badge');
+    typeBadge.textContent = currentEncounter.type.toUpperCase();
+    typeBadge.className = `type-badge ${currentEncounter.type}`;
 
     // Set flavor text
     document.getElementById('encounter-flavor').textContent = currentEncounter.flavorText;
 
-    // Display monsters
-    const monstersList = document.getElementById('monsters-list');
-    monstersList.innerHTML = '';
-    currentEncounter.monsters.forEach(monster => {
-        const li = document.createElement('li');
-        li.innerHTML = `<strong>${monster.count}x ${monster.name}</strong> <span class="cr-tag">(CR ${monster.cr})</span>`;
-        monstersList.appendChild(li);
-    });
+    // Get conditional sections
+    const monstersSection = document.getElementById('monsters-section');
+    const interactionSection = document.getElementById('interaction-section');
+    const difficultyBadge = document.getElementById('difficulty-badge');
+    const encounterStats = document.getElementById('encounter-stats');
 
-    // Display XP stats
-    document.getElementById('total-xp').textContent = currentEncounter.difficulty.totalXP.toLocaleString();
-    document.getElementById('adjusted-xp').textContent = currentEncounter.difficulty.adjustedXP.toLocaleString();
+    if (currentEncounter.type === 'hostile') {
+        // Show hostile-specific elements
+        monstersSection.style.display = 'block';
+        difficultyBadge.style.display = 'inline-block';
+        encounterStats.style.display = 'grid';
+        interactionSection.style.display = 'none';
+
+        // Set difficulty badge
+        difficultyBadge.textContent = currentEncounter.difficulty.tier;
+        difficultyBadge.className = `difficulty-badge ${currentEncounter.difficulty.tier.toLowerCase()}`;
+
+        // Display monsters
+        const monstersList = document.getElementById('monsters-list');
+        monstersList.innerHTML = '';
+        currentEncounter.monsters.forEach(monster => {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${monster.count}x ${monster.name}</strong> <span class="cr-tag">(CR ${monster.cr})</span>`;
+            monstersList.appendChild(li);
+        });
+
+        // Display XP stats
+        document.getElementById('total-xp').textContent = currentEncounter.difficulty.totalXP.toLocaleString();
+        document.getElementById('adjusted-xp').textContent = currentEncounter.difficulty.adjustedXP.toLocaleString();
+    } else {
+        // Show friendly/neutral elements
+        monstersSection.style.display = 'none';
+        difficultyBadge.style.display = 'none';
+        encounterStats.style.display = 'none';
+        interactionSection.style.display = 'block';
+
+        // Display interaction suggestions
+        const interactionList = document.getElementById('interaction-list');
+        interactionList.innerHTML = '';
+        currentEncounter.interactionSuggestions.forEach(suggestion => {
+            const li = document.createElement('li');
+            li.textContent = suggestion;
+            interactionList.appendChild(li);
+        });
+    }
 
     // Scroll to output section
     outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

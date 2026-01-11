@@ -171,6 +171,38 @@ input[type="number"]:focus {
     color: white;
 }
 
+/* Badge container for both type and difficulty */
+.badge-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Encounter type badges */
+.type-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.type-badge.hostile {
+    background: #d32f2f;
+    color: white;
+}
+
+.type-badge.neutral {
+    background: #ffa726;
+    color: white;
+}
+
+.type-badge.friendly {
+    background: #66bb6a;
+    color: white;
+}
+
 .encounter-flavor {
     background: #f5f5f5;
     padding: 15px;
@@ -205,6 +237,37 @@ input[type="number"]:focus {
 .cr-tag {
     color: #666;
     font-size: 0.9rem;
+}
+
+/* Interaction suggestions section */
+.interaction-section {
+    margin-bottom: 20px;
+}
+
+.interaction-section h4 {
+    color: #2a5298;
+    margin-bottom: 10px;
+}
+
+.interaction-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.interaction-section li {
+    padding: 12px;
+    background: #f9f9f9;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    border-left: 3px solid #66bb6a;
+    line-height: 1.6;
+}
+
+.interaction-section li:before {
+    content: "➤ ";
+    color: #66bb6a;
+    font-weight: bold;
+    margin-right: 8px;
 }
 
 .encounter-stats {

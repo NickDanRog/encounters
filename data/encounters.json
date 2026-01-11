@@ -3,18 +3,25 @@
     {
       "id": "enc_001",
       "name": "Wolf Pack Ambush",
+      "type": "hostile",
       "region": "darkwood_forest",
       "monsters": [
         {
           "name": "Wolf",
           "cr": 0.25,
-          "count": { "min": 2, "max": 6 }
+          "count": {
+            "min": 2,
+            "max": 6
+          }
         }
       ],
       "minPartyLevel": 1,
       "maxPartyLevel": 3,
       "flavorText": "Yellow eyes gleam from the underbrush as hungry wolves encircle the party, their low growls echoing through the twisted trees.",
-      "tags": ["beasts", "common"]
+      "tags": [
+        "beasts",
+        "common"
+      ]
     },
     {
       "id": "enc_002",
@@ -24,18 +31,28 @@
         {
           "name": "Dire Wolf",
           "cr": 1,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         },
         {
           "name": "Wolf",
           "cr": 0.25,
-          "count": { "min": 2, "max": 4 }
+          "count": {
+            "min": 2,
+            "max": 4
+          }
         }
       ],
       "minPartyLevel": 3,
       "maxPartyLevel": 6,
       "flavorText": "A massive dire wolf, scarred from countless battles, leads its pack through the shadows. Its presence commands respect and fear.",
-      "tags": ["beasts", "uncommon"]
+      "tags": [
+        "beasts",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_003",
@@ -45,18 +62,28 @@
         {
           "name": "Goblin",
           "cr": 0.25,
-          "count": { "min": 4, "max": 8 }
+          "count": {
+            "min": 4,
+            "max": 8
+          }
         },
         {
           "name": "Goblin Boss",
           "cr": 1,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 1,
       "maxPartyLevel": 4,
       "flavorText": "Cackling laughter fills the air as a band of goblins emerges from the forest, brandishing crude weapons and looking for easy prey.",
-      "tags": ["humanoids", "common"]
+      "tags": [
+        "humanoids",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_004",
@@ -66,18 +93,28 @@
         {
           "name": "Dryad",
           "cr": 1,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         },
         {
           "name": "Awakened Tree",
           "cr": 2,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 3,
       "maxPartyLevel": 6,
       "flavorText": "An ethereal dryad emerges from an ancient oak, flanked by towering trees that creak and groan as they animate to defend their home.",
-      "tags": ["fey", "uncommon"]
+      "tags": [
+        "fey",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_005",
@@ -87,13 +124,20 @@
         {
           "name": "Werewolf",
           "cr": 3,
-          "count": { "min": 2, "max": 4 }
+          "count": {
+            "min": 2,
+            "max": 4
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 9,
       "flavorText": "Howls pierce the night as lycanthropes stalk through the forest, their eyes reflecting moonlight with an unholy gleam.",
-      "tags": ["shapeshifters", "rare"]
+      "tags": [
+        "shapeshifters",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_006",
@@ -103,13 +147,20 @@
         {
           "name": "Goat",
           "cr": 0,
-          "count": { "min": 6, "max": 12 }
+          "count": {
+            "min": 6,
+            "max": 12
+          }
         }
       ],
       "minPartyLevel": 1,
       "maxPartyLevel": 2,
       "flavorText": "A sudden rockslide startles a herd of mountain goats, sending them charging down the narrow mountain path in a panic.",
-      "tags": ["beasts", "common"]
+      "tags": [
+        "beasts",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_007",
@@ -119,13 +170,20 @@
         {
           "name": "Ogre",
           "cr": 2,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 3,
       "maxPartyLevel": 7,
       "flavorText": "Brutish ogres block the mountain pass, demanding tribute from all who wish to cross their territory.",
-      "tags": ["giants", "common"]
+      "tags": [
+        "giants",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_008",
@@ -135,13 +193,20 @@
         {
           "name": "Hill Giant",
           "cr": 5,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 10,
       "flavorText": "The ground trembles as enormous hill giants lumber through their mountain domain, carrying massive clubs and sacks of stolen goods.",
-      "tags": ["giants", "uncommon"]
+      "tags": [
+        "giants",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_009",
@@ -151,13 +216,20 @@
         {
           "name": "Stone Giant",
           "cr": 7,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 7,
       "maxPartyLevel": 12,
       "flavorText": "Towering stone giants hurl boulders with frightening accuracy from their perches high among the mountain peaks.",
-      "tags": ["giants", "rare"]
+      "tags": [
+        "giants",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_010",
@@ -167,13 +239,20 @@
         {
           "name": "Young Red Dragon",
           "cr": 10,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 8,
       "maxPartyLevel": 14,
       "flavorText": "Smoke rises from a cave entrance as a young red dragon emerges, its scales gleaming like molten metal in the sunlight.",
-      "tags": ["dragons", "rare"]
+      "tags": [
+        "dragons",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_011",
@@ -183,13 +262,20 @@
         {
           "name": "Giant Frog",
           "cr": 0.25,
-          "count": { "min": 2, "max": 4 }
+          "count": {
+            "min": 2,
+            "max": 4
+          }
         }
       ],
       "minPartyLevel": 1,
       "maxPartyLevel": 3,
       "flavorText": "Enormous frogs croak from lily pads, their tongues lashing out at anything that moves too close to the murky water.",
-      "tags": ["beasts", "common"]
+      "tags": [
+        "beasts",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_012",
@@ -199,13 +285,20 @@
         {
           "name": "Lizardfolk",
           "cr": 0.5,
-          "count": { "min": 3, "max": 6 }
+          "count": {
+            "min": 3,
+            "max": 6
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 5,
       "flavorText": "Reptilian warriors rise from the swamp waters, spears and shields ready to defend their tribal territory.",
-      "tags": ["humanoids", "common"]
+      "tags": [
+        "humanoids",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_013",
@@ -215,13 +308,20 @@
         {
           "name": "Will-o'-Wisp",
           "cr": 2,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 4,
       "maxPartyLevel": 8,
       "flavorText": "Eerie lights dance through the mist, luring the unwary deeper into the swamp where danger lurks beneath the surface.",
-      "tags": ["undead", "uncommon"]
+      "tags": [
+        "undead",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_014",
@@ -231,13 +331,20 @@
         {
           "name": "Green Hag",
           "cr": 3,
-          "count": { "min": 3, "max": 3 }
+          "count": {
+            "min": 3,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 6,
       "maxPartyLevel": 10,
       "flavorText": "Three ancient hags cackle around a bubbling cauldron, their combined magic weaving dark enchantments through the swamp.",
-      "tags": ["fey", "rare"]
+      "tags": [
+        "fey",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_015",
@@ -247,13 +354,20 @@
         {
           "name": "Shambling Mound",
           "cr": 5,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 9,
       "flavorText": "A massive heap of rotting vegetation rises from the swamp, its form taking on a vaguely humanoid shape as it lumbers forward.",
-      "tags": ["plants", "uncommon"]
+      "tags": [
+        "plants",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_016",
@@ -263,13 +377,20 @@
         {
           "name": "Giant Scorpion",
           "cr": 3,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 4,
       "maxPartyLevel": 8,
       "flavorText": "The sand shifts as massive scorpions emerge from their burrows, stingers dripping with deadly venom.",
-      "tags": ["beasts", "common"]
+      "tags": [
+        "beasts",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_017",
@@ -279,13 +400,20 @@
         {
           "name": "Fire Elemental",
           "cr": 5,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 10,
       "flavorText": "Flames coalesce into living beings of pure fire, their forms dancing and crackling as they sweep across the burning sands.",
-      "tags": ["elementals", "uncommon"]
+      "tags": [
+        "elementals",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_018",
@@ -295,18 +423,28 @@
         {
           "name": "Bandit",
           "cr": 0.125,
-          "count": { "min": 6, "max": 10 }
+          "count": {
+            "min": 6,
+            "max": 10
+          }
         },
         {
           "name": "Bandit Captain",
           "cr": 2,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 5,
       "flavorText": "Desperate outlaws emerge from behind dunes, their faces wrapped in cloth to protect against the scorching wind.",
-      "tags": ["humanoids", "common"]
+      "tags": [
+        "humanoids",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_019",
@@ -316,13 +454,20 @@
         {
           "name": "Purple Worm",
           "cr": 15,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 12,
       "maxPartyLevel": 18,
       "flavorText": "The ground erupts as a colossal wurm bursts from beneath the sand, its circular maw lined with rows of deadly teeth.",
-      "tags": ["monstrosities", "rare"]
+      "tags": [
+        "monstrosities",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_020",
@@ -332,13 +477,20 @@
         {
           "name": "Dust Mephit",
           "cr": 0.5,
-          "count": { "min": 4, "max": 8 }
+          "count": {
+            "min": 4,
+            "max": 8
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 6,
       "flavorText": "Whirlwinds of sand and dust take on mischievous forms, pelting travelers with grit and making breathing difficult.",
-      "tags": ["elementals", "common"]
+      "tags": [
+        "elementals",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_021",
@@ -348,13 +500,20 @@
         {
           "name": "Winter Wolf",
           "cr": 3,
-          "count": { "min": 2, "max": 4 }
+          "count": {
+            "min": 2,
+            "max": 4
+          }
         }
       ],
       "minPartyLevel": 4,
       "maxPartyLevel": 8,
       "flavorText": "Wolves with frost-white fur and breath like icy wind stalk through the snow, hunting for warm-blooded prey.",
-      "tags": ["beasts", "common"]
+      "tags": [
+        "beasts",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_022",
@@ -364,13 +523,20 @@
         {
           "name": "Yeti",
           "cr": 3,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 4,
       "maxPartyLevel": 8,
       "flavorText": "Shaggy white shapes emerge from the blizzard, towering yetis with piercing eyes and paralyzing screams.",
-      "tags": ["monstrosities", "uncommon"]
+      "tags": [
+        "monstrosities",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_023",
@@ -380,13 +546,20 @@
         {
           "name": "Frost Giant",
           "cr": 8,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 8,
       "maxPartyLevel": 13,
       "flavorText": "Massive giants wrapped in furs and wielding great axes trek through the frozen wasteland, hunting for sport and glory.",
-      "tags": ["giants", "uncommon"]
+      "tags": [
+        "giants",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_024",
@@ -396,13 +569,20 @@
         {
           "name": "Young White Dragon",
           "cr": 6,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 6,
       "maxPartyLevel": 10,
       "flavorText": "A white dragon descends from icy peaks, its breath weapon freezing the very air as it seeks to expand its frozen domain.",
-      "tags": ["dragons", "rare"]
+      "tags": [
+        "dragons",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_025",
@@ -412,13 +592,20 @@
         {
           "name": "Troll",
           "cr": 5,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 9,
       "flavorText": "Hulking trolls with blue-tinged skin regenerate from wounds, their hunger driving them to attack anything that moves.",
-      "tags": ["giants", "uncommon"]
+      "tags": [
+        "giants",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_026",
@@ -428,13 +615,20 @@
         {
           "name": "Giant Rat",
           "cr": 0.125,
-          "count": { "min": 6, "max": 12 }
+          "count": {
+            "min": 6,
+            "max": 12
+          }
         }
       ],
       "minPartyLevel": 1,
       "maxPartyLevel": 3,
       "flavorText": "Squeaking fills the darkness as dozens of rats with glowing red eyes swarm from cracks in the cavern walls.",
-      "tags": ["beasts", "common"]
+      "tags": [
+        "beasts",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_027",
@@ -444,13 +638,20 @@
         {
           "name": "Drow",
           "cr": 0.25,
-          "count": { "min": 3, "max": 6 }
+          "count": {
+            "min": 3,
+            "max": 6
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 5,
       "flavorText": "Dark elves emerge from the shadows, hand crossbows loaded with poisoned bolts as they patrol their underground domain.",
-      "tags": ["humanoids", "common"]
+      "tags": [
+        "humanoids",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_028",
@@ -460,13 +661,20 @@
         {
           "name": "Gelatinous Cube",
           "cr": 2,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 3,
       "maxPartyLevel": 7,
       "flavorText": "A transparent cube of acidic jelly nearly fills the corridor, slowly digesting bones and equipment from previous victims.",
-      "tags": ["oozes", "uncommon"]
+      "tags": [
+        "oozes",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_029",
@@ -476,13 +684,20 @@
         {
           "name": "Duergar",
           "cr": 1,
-          "count": { "min": 4, "max": 7 }
+          "count": {
+            "min": 4,
+            "max": 7
+          }
         }
       ],
       "minPartyLevel": 4,
       "maxPartyLevel": 8,
       "flavorText": "Gray dwarves in dark armor march through the tunnels, their ability to turn invisible making them deadly ambushers.",
-      "tags": ["humanoids", "uncommon"]
+      "tags": [
+        "humanoids",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_030",
@@ -492,18 +707,28 @@
         {
           "name": "Mind Flayer",
           "cr": 7,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         },
         {
           "name": "Intellect Devourer",
           "cr": 2,
-          "count": { "min": 2, "max": 4 }
+          "count": {
+            "min": 2,
+            "max": 4
+          }
         }
       ],
       "minPartyLevel": 7,
       "maxPartyLevel": 12,
       "flavorText": "An illithid's tentacles writhe as it projects psychic commands, while brain-like creatures scuttle at its feet.",
-      "tags": ["aberrations", "rare"]
+      "tags": [
+        "aberrations",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_031",
@@ -513,13 +738,20 @@
         {
           "name": "Zombie",
           "cr": 0.25,
-          "count": { "min": 6, "max": 12 }
+          "count": {
+            "min": 6,
+            "max": 12
+          }
         }
       ],
       "minPartyLevel": 1,
       "maxPartyLevel": 4,
       "flavorText": "Shambling corpses rise from the ancient burial grounds, their hollow moans echoing through crumbling halls.",
-      "tags": ["undead", "common"]
+      "tags": [
+        "undead",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_032",
@@ -529,18 +761,28 @@
         {
           "name": "Skeleton",
           "cr": 0.25,
-          "count": { "min": 4, "max": 8 }
+          "count": {
+            "min": 4,
+            "max": 8
+          }
         },
         {
           "name": "Minotaur Skeleton",
           "cr": 2,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 5,
       "flavorText": "Animated bones clatter to life, led by the massive skeleton of a long-dead minotaur guardian.",
-      "tags": ["undead", "common"]
+      "tags": [
+        "undead",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_033",
@@ -550,13 +792,20 @@
         {
           "name": "Wraith",
           "cr": 5,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 9,
       "flavorText": "Spectral figures drift through walls, their life-draining touch chilling to the very soul.",
-      "tags": ["undead", "rare"]
+      "tags": [
+        "undead",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_034",
@@ -566,13 +815,20 @@
         {
           "name": "Animated Armor",
           "cr": 1,
-          "count": { "min": 3, "max": 6 }
+          "count": {
+            "min": 3,
+            "max": 6
+          }
         }
       ],
       "minPartyLevel": 3,
       "maxPartyLevel": 6,
       "flavorText": "Ancient suits of armor creak to life, their enchantments still functioning after centuries of waiting.",
-      "tags": ["constructs", "uncommon"]
+      "tags": [
+        "constructs",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_035",
@@ -582,13 +838,20 @@
         {
           "name": "Shadow Demon",
           "cr": 4,
-          "count": { "min": 1, "max": 3 }
+          "count": {
+            "min": 1,
+            "max": 3
+          }
         }
       ],
       "minPartyLevel": 5,
       "maxPartyLevel": 10,
       "flavorText": "Dark shadows coalesce into demonic forms as the temple's ancient seals begin to fail.",
-      "tags": ["fiends", "rare"]
+      "tags": [
+        "fiends",
+        "rare"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_036",
@@ -598,18 +861,28 @@
         {
           "name": "Bandit",
           "cr": 0.125,
-          "count": { "min": 6, "max": 10 }
+          "count": {
+            "min": 6,
+            "max": 10
+          }
         },
         {
           "name": "Bandit Captain",
           "cr": 2,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 6,
       "flavorText": "Sea raiders clamber up the cliffs, cutlasses drawn and ready to plunder anything of value.",
-      "tags": ["humanoids", "common"]
+      "tags": [
+        "humanoids",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_037",
@@ -619,13 +892,20 @@
         {
           "name": "Sahuagin",
           "cr": 0.5,
-          "count": { "min": 4, "max": 8 }
+          "count": {
+            "min": 4,
+            "max": 8
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 6,
       "flavorText": "Fish-like humanoids surge from the waves, tridents gleaming as they launch a raid on surface dwellers.",
-      "tags": ["humanoids", "common"]
+      "tags": [
+        "humanoids",
+        "common"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_038",
@@ -635,13 +915,20 @@
         {
           "name": "Giant Octopus",
           "cr": 1,
-          "count": { "min": 1, "max": 2 }
+          "count": {
+            "min": 1,
+            "max": 2
+          }
         }
       ],
       "minPartyLevel": 2,
       "maxPartyLevel": 5,
       "flavorText": "Massive tentacles reach up from the churning waters below, seeking to drag the unwary into the depths.",
-      "tags": ["beasts", "uncommon"]
+      "tags": [
+        "beasts",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_039",
@@ -651,13 +938,20 @@
         {
           "name": "Harpy",
           "cr": 1,
-          "count": { "min": 3, "max": 6 }
+          "count": {
+            "min": 3,
+            "max": 6
+          }
         }
       ],
       "minPartyLevel": 3,
       "maxPartyLevel": 7,
       "flavorText": "Winged creatures with women's faces and vulture bodies swoop from their cliff-side nests, singing their luring songs.",
-      "tags": ["monstrosities", "uncommon"]
+      "tags": [
+        "monstrosities",
+        "uncommon"
+      ],
+      "type": "hostile"
     },
     {
       "id": "enc_040",
@@ -667,18 +961,988 @@
         {
           "name": "Sea Hag",
           "cr": 2,
-          "count": { "min": 1, "max": 1 }
+          "count": {
+            "min": 1,
+            "max": 1
+          }
         },
         {
           "name": "Merrow",
           "cr": 2,
-          "count": { "min": 2, "max": 4 }
+          "count": {
+            "min": 2,
+            "max": 4
+          }
         }
       ],
       "minPartyLevel": 4,
       "maxPartyLevel": 8,
       "flavorText": "A grotesque sea hag emerges from a tidal cave, commanding her aquatic ogre servants to attack.",
-      "tags": ["fey", "uncommon"]
+      "tags": [
+        "fey",
+        "uncommon"
+      ],
+      "type": "hostile"
+    },
+    {
+      "id": "enc_f_darkwood_01",
+      "name": "Elven Scout Patrol",
+      "type": "friendly",
+      "region": "darkwood_forest",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "Graceful elven scouts emerge from the trees, their bows lowered in greeting. They recognize fellow travelers and offer assistance.",
+      "interactionSuggestions": [
+        "Scouts share information about safe camping spots",
+        "Warn about territorial dryads deeper in the forest",
+        "Offer to guide party around dangerous areas",
+        "May trade arrows, rope, or forest survival gear"
+      ],
+      "tags": [
+        "elves",
+        "scouts",
+        "allies"
+      ]
+    },
+    {
+      "id": "enc_f_darkwood_02",
+      "name": "Friendly Druid Circle",
+      "type": "friendly",
+      "region": "darkwood_forest",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 20,
+      "flavorText": "A group of druids tending to a sacred grove welcomes you, offering sanctuary and wisdom of the natural world.",
+      "interactionSuggestions": [
+        "Druids can cast healing spells or cure diseases",
+        "Share knowledge about local flora and fauna",
+        "Offer blessed berries that provide nourishment",
+        "May ask for help protecting a threatened grove"
+      ],
+      "tags": [
+        "druids",
+        "nature",
+        "allies"
+      ]
+    },
+    {
+      "id": "enc_f_darkwood_03",
+      "name": "Ranger's Supply Cache",
+      "type": "friendly",
+      "region": "darkwood_forest",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A weathered sign marks a ranger supply station. A friendly ranger keeper maintains the cache for travelers in need.",
+      "interactionSuggestions": [
+        "Ranger offers to restock rations and water",
+        "Can repair damaged equipment for a small fee",
+        "Shares news from nearby settlements",
+        "Maintains a message board with quest opportunities"
+      ],
+      "tags": [
+        "rangers",
+        "supplies",
+        "rest"
+      ]
+    },
+    {
+      "id": "enc_f_iron_01",
+      "name": "Dwarven Mining Expedition",
+      "type": "friendly",
+      "region": "iron_mountains",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A hearty group of dwarves working a mountainside excavation hail you with cheerful greetings and offers of ale.",
+      "interactionSuggestions": [
+        "Dwarves share maps of safe mountain passes",
+        "Offer to repair metal weapons and armor",
+        "Warn about giant territories to avoid",
+        "May sell or trade mining equipment and gems"
+      ],
+      "tags": [
+        "dwarves",
+        "miners",
+        "allies"
+      ]
+    },
+    {
+      "id": "enc_f_iron_02",
+      "name": "Mountain Hermit Sage",
+      "type": "friendly",
+      "region": "iron_mountains",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 20,
+      "flavorText": "An elderly hermit dwelling in a mountain cave invites you in for tea, eager for conversation after months of solitude.",
+      "interactionSuggestions": [
+        "Sage shares ancient knowledge and lore",
+        "Can identify magical items or provide arcane advice",
+        "Offers shelter from mountain storms",
+        "May give cryptic prophecies or warnings"
+      ],
+      "tags": [
+        "sage",
+        "hermit",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "enc_f_iron_03",
+      "name": "Mountain Rescue Team",
+      "type": "friendly",
+      "region": "iron_mountains",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A specialized rescue squad trained in mountain survival offers aid to travelers, checking if you need assistance.",
+      "interactionSuggestions": [
+        "Provide healing for altitude sickness or injuries",
+        "Offer climbing gear or cold weather supplies",
+        "Share locations of safe shelters and waypoints",
+        "May recruit party to help with a rescue mission"
+      ],
+      "tags": [
+        "rescue",
+        "aid",
+        "allies"
+      ]
+    },
+    {
+      "id": "enc_f_shadow_01",
+      "name": "Lizardfolk Peace Delegation",
+      "type": "friendly",
+      "region": "shadowfen_swamp",
+      "minPartyLevel": 2,
+      "maxPartyLevel": 20,
+      "flavorText": "A group of lizardfolk emerge with peace symbols displayed, representing a tribe that seeks good relations with surface dwellers.",
+      "interactionSuggestions": [
+        "Tribe offers safe passage through their territory",
+        "Can provide knowledge of swamp navigation and hazards",
+        "May trade swamp resources (herbs, hides, fish)",
+        "Could offer alliance against hostile swamp threats"
+      ],
+      "tags": [
+        "lizardfolk",
+        "peace",
+        "allies"
+      ]
+    },
+    {
+      "id": "enc_f_shadow_02",
+      "name": "Herbalist's Floating Hut",
+      "type": "friendly",
+      "region": "shadowfen_swamp",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A small hut on stilts houses a friendly herbalist who specializes in swamp medicine. They wave a greeting from their porch.",
+      "interactionSuggestions": [
+        "Herbalist sells potions, antitoxins, and healing supplies",
+        "Can treat diseases and poisoning from swamp creatures",
+        "Shares knowledge about edible swamp plants",
+        "May purchase rare swamp ingredients from party"
+      ],
+      "tags": [
+        "herbalist",
+        "healer",
+        "merchant"
+      ]
+    },
+    {
+      "id": "enc_f_shadow_03",
+      "name": "Lost Expedition Survivors",
+      "type": "friendly",
+      "region": "shadowfen_swamp",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 15,
+      "flavorText": "Survivors from a failed expedition gratefully accept your help. They've learned much about the swamp despite their ordeal.",
+      "interactionSuggestions": [
+        "Share maps of areas they explored",
+        "Warn about specific dangers they encountered",
+        "Offer reward if escorted to safety",
+        "May have valuable gear they'll trade for supplies"
+      ],
+      "tags": [
+        "survivors",
+        "rescue",
+        "information"
+      ]
+    },
+    {
+      "id": "enc_f_crimson_01",
+      "name": "Nomadic Tribe Caravan",
+      "type": "friendly",
+      "region": "crimson_desert",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A nomadic desert tribe welcomes travelers to their caravan, offering shade, water, and the hospitality of the sands.",
+      "interactionSuggestions": [
+        "Tribe shares water and food with travelers",
+        "Provide directions to oases and safe camps",
+        "Can trade desert survival gear and supplies",
+        "Share stories and legends of the desert"
+      ],
+      "tags": [
+        "nomads",
+        "hospitality",
+        "guides"
+      ]
+    },
+    {
+      "id": "enc_f_crimson_02",
+      "name": "Fire Genasi Scouts",
+      "type": "friendly",
+      "region": "crimson_desert",
+      "minPartyLevel": 4,
+      "maxPartyLevel": 20,
+      "flavorText": "Genasi with flames dancing in their eyes approach peacefully, comfortable in the desert heat and willing to share their knowledge.",
+      "interactionSuggestions": [
+        "Scouts warn about fire elemental activity",
+        "Share information about desert passages",
+        "Can provide heat resistance magic or items",
+        "May recruit party for missions against bandits"
+      ],
+      "tags": [
+        "genasi",
+        "scouts",
+        "elemental"
+      ]
+    },
+    {
+      "id": "enc_f_crimson_03",
+      "name": "Desert Trading Post",
+      "type": "friendly",
+      "region": "crimson_desert",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "An oasis trading post offers respite from the harsh desert sun. Merchants and travelers gather around the life-giving water.",
+      "interactionSuggestions": [
+        "Can rest and resupply at standard prices",
+        "Merchants have desert-specific gear available",
+        "Bulletin board posts job opportunities",
+        "Can hire guides for desert navigation"
+      ],
+      "tags": [
+        "trading post",
+        "rest",
+        "supplies"
+      ]
+    },
+    {
+      "id": "enc_f_frost_01",
+      "name": "Ice Fishing Village",
+      "type": "friendly",
+      "region": "frostpeak_tundra",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "Hardy villagers fishing through ice holes welcome travelers with hot soup and warm fires in their sheltered huts.",
+      "interactionSuggestions": [
+        "Villagers offer hot food and shelter",
+        "Share information about tundra hazards",
+        "Can sell or trade cold weather gear",
+        "May ask for help dealing with local threats"
+      ],
+      "tags": [
+        "villagers",
+        "shelter",
+        "hospitality"
+      ]
+    },
+    {
+      "id": "enc_f_frost_02",
+      "name": "Friendly White Dragon Wyrmling",
+      "type": "friendly",
+      "region": "frostpeak_tundra",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 15,
+      "flavorText": "A young white dragon, unusually friendly after being rescued by adventurers as an egg, approaches with curious chirps.",
+      "interactionSuggestions": [
+        "Dragon is playful and enjoys games",
+        "Can fly scouts ahead to spot dangers",
+        "May share its lair as temporary shelter",
+        "Knows locations of frozen treasures"
+      ],
+      "tags": [
+        "dragon",
+        "unusual",
+        "ally"
+      ]
+    },
+    {
+      "id": "enc_f_frost_03",
+      "name": "Arctic Druid Circle",
+      "type": "friendly",
+      "region": "frostpeak_tundra",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 20,
+      "flavorText": "Druids maintaining the balance of the frozen wastes greet you warmly, offering aid to those who respect nature.",
+      "interactionSuggestions": [
+        "Druids can cast cold resistance or healing magic",
+        "Share knowledge of arctic flora and fauna",
+        "Can summon animal companions to guide party",
+        "May request help protecting sacred groves"
+      ],
+      "tags": [
+        "druids",
+        "nature",
+        "magic"
+      ]
+    },
+    {
+      "id": "enc_f_under_01",
+      "name": "Deep Gnome Trading Post",
+      "type": "friendly",
+      "region": "undermountain_depths",
+      "minPartyLevel": 2,
+      "maxPartyLevel": 20,
+      "flavorText": "Clever svirfneblin merchants have established a hidden trading post in the tunnels, welcoming surface dwellers with rare goods.",
+      "interactionSuggestions": [
+        "Deep gnomes sell rare minerals and gems",
+        "Can trade darkvision items and underground gear",
+        "Share maps of safe underground passages",
+        "Warn about nearby drow or aberration activity"
+      ],
+      "tags": [
+        "deep gnomes",
+        "merchants",
+        "underground"
+      ]
+    },
+    {
+      "id": "enc_f_under_02",
+      "name": "Myconid Peace Circle",
+      "type": "friendly",
+      "region": "undermountain_depths",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 20,
+      "flavorText": "Gentle mushroom folk extend their rapport spores, offering peaceful communication and sanctuary in their glowing grove.",
+      "interactionSuggestions": [
+        "Myconids share telepathic knowledge of area",
+        "Can provide healing through spores",
+        "Offer safe rest in their peaceful grove",
+        "May share fungal food and medicinal spores"
+      ],
+      "tags": [
+        "myconids",
+        "peace",
+        "fungus"
+      ]
+    },
+    {
+      "id": "enc_f_under_03",
+      "name": "Friendly Shield Dwarf Patrol",
+      "type": "friendly",
+      "region": "undermountain_depths",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A dwarven patrol from an underground stronghold hails you, checking if you need assistance in the dangerous deep.",
+      "interactionSuggestions": [
+        "Dwarves offer to guide to safer passages",
+        "Can repair damaged equipment",
+        "Share intelligence on underground threats",
+        "May recruit party for paid missions"
+      ],
+      "tags": [
+        "dwarves",
+        "patrol",
+        "military"
+      ]
+    },
+    {
+      "id": "enc_f_cursed_01",
+      "name": "Clerical Expedition",
+      "type": "friendly",
+      "region": "cursed_ruins",
+      "minPartyLevel": 2,
+      "maxPartyLevel": 20,
+      "flavorText": "Priests and paladins working to purify the ruins greet you as fellow seekers of light, offering blessings and aid.",
+      "interactionSuggestions": [
+        "Clerics can cast healing and restoration spells",
+        "Provide holy water and blessed items",
+        "Share knowledge about the ruins' history",
+        "May request help dealing with undead"
+      ],
+      "tags": [
+        "clerics",
+        "holy",
+        "allies"
+      ]
+    },
+    {
+      "id": "enc_f_cursed_02",
+      "name": "Archaeologist Camp",
+      "type": "friendly",
+      "region": "cursed_ruins",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "Scholars studying the ancient ruins welcome the company of capable adventurers, eager to share discoveries and seek protection.",
+      "interactionSuggestions": [
+        "Archaeologists share historical knowledge",
+        "Can identify ancient items or texts",
+        "May hire party as guards for expedition",
+        "Offer maps of ruins they've explored"
+      ],
+      "tags": [
+        "scholars",
+        "archaeology",
+        "knowledge"
+      ]
+    },
+    {
+      "id": "enc_f_cursed_03",
+      "name": "Redeemed Spirit Guardian",
+      "type": "friendly",
+      "region": "cursed_ruins",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 20,
+      "flavorText": "A ghostly figure, freed from a curse, now protects travelers from the ruins' dangers. It glows with benevolent light.",
+      "interactionSuggestions": [
+        "Spirit warns of traps and dangers ahead",
+        "Can reveal hidden passages or treasures",
+        "Shares tragic history of the ruins",
+        "May grant blessing or boon to worthy travelers"
+      ],
+      "tags": [
+        "spirit",
+        "guardian",
+        "undead"
+      ]
+    },
+    {
+      "id": "enc_f_coastal_01",
+      "name": "Lighthouse Keeper",
+      "type": "friendly",
+      "region": "coastal_cliffs",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A lonely lighthouse keeper welcomes visitors with enthusiasm, offering shelter and sharing tales of the sea.",
+      "interactionSuggestions": [
+        "Keeper provides shelter and hot meals",
+        "Shares knowledge of local waters and tides",
+        "Warns about pirate activity in the area",
+        "May have messages or quests from sailors"
+      ],
+      "tags": [
+        "lighthouse",
+        "shelter",
+        "information"
+      ]
+    },
+    {
+      "id": "enc_f_coastal_02",
+      "name": "Friendly Merfolk Emissaries",
+      "type": "friendly",
+      "region": "coastal_cliffs",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 20,
+      "flavorText": "Merfolk surface near the shore, seeking to establish friendly relations with land dwellers and warn of underwater dangers.",
+      "interactionSuggestions": [
+        "Merfolk share knowledge of underwater threats",
+        "Can provide water breathing items or magic",
+        "May offer pearls or sea treasures as gifts",
+        "Could request help with underwater problems"
+      ],
+      "tags": [
+        "merfolk",
+        "aquatic",
+        "diplomacy"
+      ]
+    },
+    {
+      "id": "enc_f_coastal_03",
+      "name": "Coastal Guard Station",
+      "type": "friendly",
+      "region": "coastal_cliffs",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A well-maintained guard station watches over the coast. The guards welcome law-abiding travelers and offer assistance.",
+      "interactionSuggestions": [
+        "Guards provide information on safe routes",
+        "Can offer protection or escort services",
+        "Maintain bulletin board with bounties and jobs",
+        "May recruit party for anti-piracy operations"
+      ],
+      "tags": [
+        "guards",
+        "military",
+        "law"
+      ]
+    },
+    {
+      "id": "enc_n_darkwood_01",
+      "name": "Traveling Merchant Caravan",
+      "type": "neutral",
+      "region": "darkwood_forest",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A well-guarded merchant caravan makes its way through the forest. The merchants are wary but willing to trade.",
+      "interactionSuggestions": [
+        "Merchants sell general goods at standard prices",
+        "May hire party as additional guards for payment",
+        "Share rumors and news from other regions",
+        "Will defend themselves if threatened but prefer peace"
+      ],
+      "tags": [
+        "merchants",
+        "trading",
+        "neutral"
+      ]
+    },
+    {
+      "id": "enc_n_darkwood_02",
+      "name": "Territorial Awakened Trees",
+      "type": "neutral",
+      "region": "darkwood_forest",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 15,
+      "flavorText": "Ancient trees creak and groan, their branches moving with unnatural purpose. They watch your passage with neither hostility nor welcome.",
+      "interactionSuggestions": [
+        "Trees will allow passage if shown respect (no axe wielding)",
+        "Respond positively to druids or nature-focused characters",
+        "May become hostile if trees are damaged",
+        "Could provide information through speak with plants"
+      ],
+      "tags": [
+        "awakened",
+        "nature",
+        "guardian"
+      ]
+    },
+    {
+      "id": "enc_n_darkwood_03",
+      "name": "Wild Deer Herd",
+      "type": "neutral",
+      "region": "darkwood_forest",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A herd of deer grazes in a clearing, alert but not immediately frightened. They watch you with cautious curiosity.",
+      "interactionSuggestions": [
+        "Party can attempt to approach with Animal Handling",
+        "Successful approach may allow petting or feeding",
+        "Herd will flee if threatened or loud noises occur",
+        "Presence indicates no large predators nearby"
+      ],
+      "tags": [
+        "animals",
+        "beasts",
+        "wildlife"
+      ]
+    },
+    {
+      "id": "enc_n_iron_01",
+      "name": "Mountain Goat Herd",
+      "type": "neutral",
+      "region": "iron_mountains",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "Sure-footed mountain goats navigate the treacherous slopes with ease, paying little attention to your presence.",
+      "interactionSuggestions": [
+        "Following goats may reveal safe paths",
+        "Can be hunted for food if needed",
+        "Fleeing goats indicate danger nearby",
+        "Local guides sometimes follow goat trails"
+      ],
+      "tags": [
+        "animals",
+        "beasts",
+        "navigation"
+      ]
+    },
+    {
+      "id": "enc_n_iron_02",
+      "name": "Stone Giant Sculptor",
+      "type": "neutral",
+      "region": "iron_mountains",
+      "minPartyLevel": 7,
+      "maxPartyLevel": 20,
+      "flavorText": "A massive stone giant sits carving intricate patterns into a boulder, absorbed in artistic work. It acknowledges you with a nod.",
+      "interactionSuggestions": [
+        "Giant is peaceful unless disturbed or insulted",
+        "Appreciates art and may accept gifts of gemstones",
+        "Can answer questions about mountain geography",
+        "May trade information for interesting stories"
+      ],
+      "tags": [
+        "giants",
+        "artist",
+        "peaceful"
+      ]
+    },
+    {
+      "id": "enc_n_iron_03",
+      "name": "Traveling Monks on Pilgrimage",
+      "type": "neutral",
+      "region": "iron_mountains",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A group of silent monks trek toward a distant mountain shrine, focused on their spiritual journey.",
+      "interactionSuggestions": [
+        "Monks maintain vow of silence but will help if needed",
+        "Can provide basic healing or shelter",
+        "May share food and water if approached respectfully",
+        "Will defend themselves with martial arts if attacked"
+      ],
+      "tags": [
+        "monks",
+        "pilgrims",
+        "spiritual"
+      ]
+    },
+    {
+      "id": "enc_n_shadow_01",
+      "name": "Giant Crocodile Basking",
+      "type": "neutral",
+      "region": "shadowfen_swamp",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 15,
+      "flavorText": "An enormous crocodile basks on a mud bank, eyes half-closed. It's aware of you but hasn't decided if you're prey or passing through.",
+      "interactionSuggestions": [
+        "Crocodile attacks if approached too closely",
+        "Moving slowly and quietly allows safe passage",
+        "Loud noises or aggressive actions trigger attack",
+        "Feeding it may allow safe crossing of its territory"
+      ],
+      "tags": [
+        "beasts",
+        "predator",
+        "territorial"
+      ]
+    },
+    {
+      "id": "enc_n_shadow_02",
+      "name": "Wandering Yuan-ti Merchant",
+      "type": "neutral",
+      "region": "shadowfen_swamp",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 20,
+      "flavorText": "A serpentine yuan-ti traveling merchant regards you with cold but not hostile eyes. Business is business, regardless of race.",
+      "interactionSuggestions": [
+        "Merchant sells exotic and potentially dark items",
+        "Prices are high and negotiation is difficult",
+        "Will betray party if offered better deal",
+        "Has information but requires payment"
+      ],
+      "tags": [
+        "yuan-ti",
+        "merchant",
+        "dangerous"
+      ]
+    },
+    {
+      "id": "enc_n_shadow_03",
+      "name": "Swamp Gas Wisps",
+      "type": "neutral",
+      "region": "shadowfen_swamp",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "Strange lights dance across the swamp waters, neither threatening nor welcoming. Natural phenomenon or something more?",
+      "interactionSuggestions": [
+        "Following lights may lead to treasures or dangers",
+        "Arcana check reveals they're natural swamp gas",
+        "Disturbing them might release toxic fumes",
+        "Local legends say they're spirits of the lost"
+      ],
+      "tags": [
+        "phenomenon",
+        "mysterious",
+        "natural"
+      ]
+    },
+    {
+      "id": "enc_n_crimson_01",
+      "name": "Sand Storm Elemental",
+      "type": "neutral",
+      "region": "crimson_desert",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 20,
+      "flavorText": "A swirling vortex of sand and wind moves across the desert. It has no malice, but crossing its path could be dangerous.",
+      "interactionSuggestions": [
+        "Elemental ignores party unless provoked",
+        "Can be negotiated with if languages are available",
+        "Attacking triggers hostile response",
+        "May accept offerings to change direction"
+      ],
+      "tags": [
+        "elementals",
+        "natural",
+        "hazard"
+      ]
+    },
+    {
+      "id": "enc_n_crimson_02",
+      "name": "Desert Sphinx Riddle",
+      "type": "neutral",
+      "region": "crimson_desert",
+      "minPartyLevel": 7,
+      "maxPartyLevel": 20,
+      "flavorText": "A sphinx reclines on ancient stones, neither friendly nor hostile. It poses a riddle, interested only in testing your wit.",
+      "interactionSuggestions": [
+        "Correct answer earns passage and possibly reward",
+        "Wrong answer results in sphinx attacking",
+        "Can attempt to bypass without engaging",
+        "Offering tribute may allow passage without riddle"
+      ],
+      "tags": [
+        "sphinx",
+        "riddle",
+        "test"
+      ]
+    },
+    {
+      "id": "enc_n_crimson_03",
+      "name": "Exiled Warrior Hermit",
+      "type": "neutral",
+      "region": "crimson_desert",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 20,
+      "flavorText": "A scarred warrior living in isolation watches your approach with hand on weapon. They seem resigned to solitude but not hostile.",
+      "interactionSuggestions": [
+        "Hermit will trade if offered goods first",
+        "Respect for privacy earns grudging assistance",
+        "Prying into past may trigger hostility",
+        "Might share combat techniques for tribute"
+      ],
+      "tags": [
+        "warrior",
+        "exile",
+        "loner"
+      ]
+    },
+    {
+      "id": "enc_n_frost_01",
+      "name": "Mammoth Herd Migration",
+      "type": "neutral",
+      "region": "frostpeak_tundra",
+      "minPartyLevel": 2,
+      "maxPartyLevel": 20,
+      "flavorText": "A herd of woolly mammoths trudges through the snow, following ancient migration routes. They tolerate your presence but maintain distance.",
+      "interactionSuggestions": [
+        "Herd will trample if party blocks their path",
+        "Can be observed safely from distance",
+        "Calves are protected fiercely by adults",
+        "Following herd leads to better grazing = less predators"
+      ],
+      "tags": [
+        "beasts",
+        "herd",
+        "migration"
+      ]
+    },
+    {
+      "id": "enc_n_frost_02",
+      "name": "Ice Mephit Territory",
+      "type": "neutral",
+      "region": "frostpeak_tundra",
+      "minPartyLevel": 2,
+      "maxPartyLevel": 10,
+      "flavorText": "Small elemental creatures of ice and frost flit about, chattering in Auran. They're mischievous rather than malicious.",
+      "interactionSuggestions": [
+        "Mephits may play pranks (harmless ice shards)",
+        "Speaking Auran allows negotiation",
+        "Offering shiny objects earns their favor",
+        "Attacking one brings response from all"
+      ],
+      "tags": [
+        "elementals",
+        "mischievous",
+        "minor"
+      ]
+    },
+    {
+      "id": "enc_n_frost_03",
+      "name": "Frost Giant's Hunting Ground",
+      "type": "neutral",
+      "region": "frostpeak_tundra",
+      "minPartyLevel": 8,
+      "maxPartyLevel": 20,
+      "flavorText": "Signs indicate a frost giant claims this area as hunting ground. The giant observes from a distance, evaluating if you're prey or threat.",
+      "interactionSuggestions": [
+        "Giant attacks if party seems weak or aggressive",
+        "Showing strength earns wary respect",
+        "Can negotiate safe passage with Giant language",
+        "Offering tribute (meat, weapons) may earn favor"
+      ],
+      "tags": [
+        "giants",
+        "territorial",
+        "dangerous"
+      ]
+    },
+    {
+      "id": "enc_n_under_01",
+      "name": "Rust Monster Feeding",
+      "type": "neutral",
+      "region": "undermountain_depths",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 10,
+      "flavorText": "Strange creatures with antennae feed on old weapons and armor scattered about. They notice your metal gear with interest.",
+      "interactionSuggestions": [
+        "Monsters are not aggressive, just hungry for metal",
+        "Will approach to corrode metal equipment",
+        "Can be distracted with metal offerings",
+        "Party can retreat to avoid losing equipment"
+      ],
+      "tags": [
+        "aberrations",
+        "rust",
+        "hazard"
+      ]
+    },
+    {
+      "id": "enc_n_under_02",
+      "name": "Territorial Purple Worm Tunnels",
+      "type": "neutral",
+      "region": "undermountain_depths",
+      "minPartyLevel": 10,
+      "maxPartyLevel": 20,
+      "flavorText": "Fresh tunnel walls indicate a purple worm's territory. Vibrations suggest the massive creature is nearby but not immediately visible.",
+      "interactionSuggestions": [
+        "Quiet movement avoids attracting attention",
+        "Loud noises or tremors summon the worm",
+        "Can use tremorsense to track worm's location",
+        "Finding different route is safest option"
+      ],
+      "tags": [
+        "monstrosities",
+        "territorial",
+        "deadly"
+      ]
+    },
+    {
+      "id": "enc_n_under_03",
+      "name": "Drow Slave Traders",
+      "type": "neutral",
+      "region": "undermountain_depths",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 20,
+      "flavorText": "A drow slaver caravan transports prisoners through the depths. They regard you with calculating eyes, weighing profit versus risk.",
+      "interactionSuggestions": [
+        "Drow may attempt to capture weak-looking party",
+        "Strong party may intimidate them into parley",
+        "Can buy prisoners' freedom at steep price",
+        "Attacking triggers combat with experienced slavers"
+      ],
+      "tags": [
+        "drow",
+        "slavers",
+        "evil"
+      ]
+    },
+    {
+      "id": "enc_n_cursed_01",
+      "name": "Bound Ghost Repeating Scene",
+      "type": "neutral",
+      "region": "cursed_ruins",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 15,
+      "flavorText": "A ghostly figure endlessly repeats actions from life, unaware of the present. It neither helps nor hinders unless disturbed.",
+      "interactionSuggestions": [
+        "Ghost ignores party unless directly interacted with",
+        "Disrupting scene may trigger hostile response",
+        "Speak with dead reveals information",
+        "Breaking curse could earn spirit's gratitude"
+      ],
+      "tags": [
+        "undead",
+        "ghost",
+        "cursed"
+      ]
+    },
+    {
+      "id": "enc_n_cursed_02",
+      "name": "Rival Treasure Hunters",
+      "type": "neutral",
+      "region": "cursed_ruins",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 20,
+      "flavorText": "Another group of adventurers explores the ruins with clear mercenary intent. They're competitors, not allies or enemies yet.",
+      "interactionSuggestions": [
+        "May agree to split territory to avoid conflict",
+        "Could turn hostile over treasure disputes",
+        "Might ally temporarily against greater threats",
+        "Can share information for mutual benefit"
+      ],
+      "tags": [
+        "adventurers",
+        "rivals",
+        "treasure"
+      ]
+    },
+    {
+      "id": "enc_n_cursed_03",
+      "name": "Gargoyle Statues (Uncertain)",
+      "type": "neutral",
+      "region": "cursed_ruins",
+      "minPartyLevel": 4,
+      "maxPartyLevel": 12,
+      "flavorText": "Stone gargoyles perch throughout the ruins. Whether they're mere statues or dormant monsters is unclear until you approach.",
+      "interactionSuggestions": [
+        "Arcana check determines if they're alive",
+        "May animate if certain areas are entered",
+        "Could be commanded with proper magic words",
+        "Attacking one reveals true nature of all"
+      ],
+      "tags": [
+        "constructs",
+        "gargoyles",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "enc_n_coastal_01",
+      "name": "Dolphin Pod Swimming",
+      "type": "neutral",
+      "region": "coastal_cliffs",
+      "minPartyLevel": 1,
+      "maxPartyLevel": 20,
+      "flavorText": "A pod of dolphins plays in the waves below the cliffs, occasionally leaping into the air. They're curious but cautious.",
+      "interactionSuggestions": [
+        "Dolphins may approach friendly gestures",
+        "Can warn of underwater dangers with behavior",
+        "Speak with animals reveals local information",
+        "Attacking them attracts sahuagin predators"
+      ],
+      "tags": [
+        "beasts",
+        "aquatic",
+        "intelligent"
+      ]
+    },
+    {
+      "id": "enc_n_coastal_02",
+      "name": "Smuggler's Cave Hideout",
+      "type": "neutral",
+      "region": "coastal_cliffs",
+      "minPartyLevel": 3,
+      "maxPartyLevel": 15,
+      "flavorText": "A concealed cave serves as a smuggler's stash. The smugglers are present but haven't decided if you're customers, threats, or marks.",
+      "interactionSuggestions": [
+        "Smugglers will trade illegal or restricted goods",
+        "Threatening them results in combat",
+        "Can purchase information about local waters",
+        "May offer jobs for smuggling operations"
+      ],
+      "tags": [
+        "criminals",
+        "smugglers",
+        "commerce"
+      ]
+    },
+    {
+      "id": "enc_n_coastal_03",
+      "name": "Territorial Griffin Nest",
+      "type": "neutral",
+      "region": "coastal_cliffs",
+      "minPartyLevel": 5,
+      "maxPartyLevel": 15,
+      "flavorText": "A griffin circles overhead, watching your movement near its cliff-side nest. It's protective but not immediately aggressive.",
+      "interactionSuggestions": [
+        "Griffin attacks if nest is approached",
+        "Maintaining distance allows safe passage",
+        "Can be befriended with exceptional Animal Handling",
+        "Nest likely contains treasure (and eggs)"
+      ],
+      "tags": [
+        "beasts",
+        "guardian",
+        "territorial"
+      ]
     }
   ]
 }
