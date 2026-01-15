@@ -226,6 +226,7 @@ function initializeEventListeners() {
     document.getElementById('create-region-btn').addEventListener('click', () => openRegionForm());
     document.getElementById('edit-encounters-btn').addEventListener('click', openEncounterManagement);
     document.getElementById('edit-regions-btn').addEventListener('click', openRegionManagement);
+    document.getElementById('edit-monsters-btn').addEventListener('click', openMonsterManagement);
     document.getElementById('import-export-btn').addEventListener('click', openImportExport);
     document.getElementById('reset-defaults-btn').addEventListener('click', resetToDefaults);
 
@@ -576,11 +577,15 @@ function openMonsterStatBlock(monsterName) {
     const monster = monsters.find(m => m.name === monsterName);
 
     if (!monster) {
-        // Monster not found - show "not available" message
+        // Monster not found - show "not available" message with create button
         const html = `
             <div class="stat-block-unavailable">
                 <p><strong>Stat block not available</strong></p>
                 <p>No stat block data found for "${monsterName}".</p>
+                <button class="btn btn-primary" style="margin-top: 15px;"
+                        onclick="createMonsterFromMissing('${monsterName.replace(/'/g, "\\'")}')">
+                    Create Stat Block
+                </button>
             </div>
         `;
         openModal(monsterName, html, null);
@@ -590,6 +595,23 @@ function openMonsterStatBlock(monsterName) {
     // Build stat block HTML
     const html = buildStatBlockHTML(monster);
     openModal(monster.name, html, null);
+}
+
+/**
+ * Create monster from missing stat block
+ * @param {string} monsterName - Name to pre-fill in the form
+ */
+function createMonsterFromMissing(monsterName) {
+    closeModal(); // Close "not available" modal
+    setTimeout(() => {
+        openMonsterForm(null, {
+            prefillName: monsterName,
+            onSuccess: (createdName) => {
+                // After creating, immediately show the stat block
+                setTimeout(() => openMonsterStatBlock(createdName), 300);
+            }
+        });
+    }, 300);
 }
 
 /**
@@ -1051,21 +1073,22 @@ function buildEncounterForm(encounterData = null) {
                 `<option value="${cr}" ${cr === monster.cr ? 'selected' : ''}>${cr}</option>`
             ).join('');
 
+            // Filter monsters by CR (equal to or lower than selected CR)
+            const availableMonsters = monsters.filter(m => m.challenge_rating <= monster.cr);
+            const monsterOptions = availableMonsters.map(m =>
+                `<option value="${m.name}" ${m.name === monster.name ? 'selected' : ''}>${m.name} (CR ${m.challenge_rating})</option>`
+            ).join('');
+
             formHTML += `
                 <div class="array-field" data-monster-index="${index}">
                     <div class="array-field-header">
                         <h4>Monster ${index + 1}</h4>
                         <button type="button" class="btn-remove" onclick="removeMonster(${index})">Remove</button>
                     </div>
-                    <div class="form-group" data-field="monster_${index}_name">
-                        <label>Monster Name</label>
-                        <input type="text" class="monster-name" value="${monster.name}" placeholder="e.g., Goblin">
-                        <div class="form-error"></div>
-                    </div>
                     <div class="form-row-3">
                         <div class="form-group" data-field="monster_${index}_cr">
                             <label>CR</label>
-                            <select class="monster-cr">
+                            <select class="monster-cr" onchange="updateMonsterDropdown(${index})">
                                 ${crOptions}
                             </select>
                             <div class="form-error"></div>
@@ -1080,6 +1103,14 @@ function buildEncounterForm(encounterData = null) {
                             <input type="number" class="monster-max" min="1" value="${monster.count.max}">
                         </div>
                     </div>
+                    <div class="form-group" data-field="monster_${index}_name">
+                        <label>Select Monster</label>
+                        <select class="monster-name">
+                            <option value="">-- Select a Monster --</option>
+                            ${monsterOptions}
+                        </select>
+                        <div class="form-error"></div>
+                    </div>
                 </div>
             `;
         });
@@ -1087,7 +1118,10 @@ function buildEncounterForm(encounterData = null) {
 
     formHTML += `
             </div>
-            <button type="button" class="btn-add" onclick="addMonster()">+ Add Monster</button>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="button" class="btn-add" onclick="addMonster()">+ Add Monster Slot</button>
+                <button type="button" class="btn btn-secondary" onclick="createMonsterInline()">+ Create New Monster</button>
+            </div>
         </div>
 
         <!-- Friendly/Neutral-specific fields -->
@@ -1124,6 +1158,237 @@ function buildEncounterForm(encounterData = null) {
 }
 
 /**
+ * Create monster inline from encounter form
+ */
+function createMonsterInline() {
+    // Capture current encounter form state
+    const encounterFormState = captureEncounterFormState();
+
+    if (!encounterFormState) {
+        alert('Error capturing form state');
+        return;
+    }
+
+    // Close encounter form modal
+    closeModal();
+
+    // Open monster form after a short delay
+    setTimeout(() => {
+        openMonsterForm(null, {
+            isInline: true,
+            onSuccess: (createdMonsterName) => {
+                // Reopen encounter form with saved state after monster is created
+                setTimeout(() => {
+                    restoreEncounterForm(encounterFormState, createdMonsterName);
+                }, 300);
+            }
+        });
+    }, 300);
+}
+
+/**
+ * Capture encounter form state
+ */
+function captureEncounterFormState() {
+    const idElement = document.getElementById('form-encounter-id');
+    const nameElement = document.getElementById('form-encounter-name');
+    const typeRadio = document.querySelector('input[name="form-encounter-type"]:checked');
+    const regionSelect = document.getElementById('form-encounter-region');
+    const minLevelElement = document.getElementById('form-encounter-min-level');
+    const maxLevelElement = document.getElementById('form-encounter-max-level');
+    const descElement = document.getElementById('form-encounter-description');
+    const flavorElement = document.getElementById('form-encounter-flavor');
+    const tagsElement = document.getElementById('form-encounter-tags');
+
+    if (!idElement || !nameElement || !typeRadio) {
+        return null;
+    }
+
+    const state = {
+        id: idElement.value,
+        name: nameElement.value,
+        type: typeRadio.value,
+        region: regionSelect ? regionSelect.value : '',
+        minPartyLevel: minLevelElement ? minLevelElement.value : '',
+        maxPartyLevel: maxLevelElement ? maxLevelElement.value : '',
+        description: descElement ? descElement.value : '',
+        flavor: flavorElement ? flavorElement.value : '',
+        tags: tagsElement ? tagsElement.value : '',
+        monsters: [],
+        interactionSuggestions: [],
+        isEdit: idElement.hasAttribute('readonly')
+    };
+
+    // Capture monsters if hostile
+    if (state.type === 'hostile') {
+        const monsterFields = document.querySelectorAll('#monsters-container .array-field');
+        monsterFields.forEach(field => {
+            const nameInput = field.querySelector('.monster-name');
+            const crSelect = field.querySelector('.monster-cr');
+            const minInput = field.querySelector('.monster-min');
+            const maxInput = field.querySelector('.monster-max');
+
+            if (nameInput && crSelect) {
+                state.monsters.push({
+                    name: nameInput.value,
+                    cr: parseFloat(crSelect.value),
+                    count: {
+                        min: minInput ? parseInt(minInput.value) : 1,
+                        max: maxInput ? parseInt(maxInput.value) : 1
+                    }
+                });
+            }
+        });
+    }
+
+    // Capture interaction suggestions if friendly/neutral
+    if (state.type !== 'hostile') {
+        const interactionFields = document.querySelectorAll('#interactions-container .array-field');
+        interactionFields.forEach(field => {
+            const textarea = field.querySelector('.interaction-text');
+            if (textarea) {
+                state.interactionSuggestions.push(textarea.value);
+            }
+        });
+    }
+
+    return state;
+}
+
+/**
+ * Restore encounter form with saved state and optionally add new monster
+ */
+function restoreEncounterForm(state, newMonsterName = null) {
+    // Convert state back to encounter format
+    const encounter = {
+        id: state.id,
+        name: state.name,
+        type: state.type,
+        region: state.region,
+        minPartyLevel: parseInt(state.minPartyLevel) || 1,
+        maxPartyLevel: parseInt(state.maxPartyLevel) || 5,
+        description: state.description,
+        flavor: state.flavor,
+        tags: state.tags.split(',').map(t => t.trim()).filter(t => t !== ''),
+        monsters: state.monsters,
+        interactionSuggestions: state.interactionSuggestions
+    };
+
+    // If a new monster was created, add it to the monsters array
+    if (newMonsterName && state.type === 'hostile') {
+        encounter.monsters.push({
+            name: newMonsterName,
+            cr: 1,
+            count: { min: 1, max: 1 }
+        });
+    }
+
+    // Reopen the encounter form
+    openEncounterForm(state.isEdit ? encounter : null);
+
+    // Restore field values after modal opens
+    setTimeout(() => {
+        // Restore basic fields
+        document.getElementById('form-encounter-id').value = state.id;
+        document.getElementById('form-encounter-name').value = state.name;
+
+        // Restore type radio button
+        const typeRadio = document.querySelector(`input[name="form-encounter-type"][value="${state.type}"]`);
+        if (typeRadio) {
+            typeRadio.checked = true;
+        }
+
+        if (document.getElementById('form-encounter-region')) {
+            document.getElementById('form-encounter-region').value = state.region;
+        }
+        if (document.getElementById('form-encounter-min-level')) {
+            document.getElementById('form-encounter-min-level').value = state.minPartyLevel;
+        }
+        if (document.getElementById('form-encounter-max-level')) {
+            document.getElementById('form-encounter-max-level').value = state.maxPartyLevel;
+        }
+        if (document.getElementById('form-encounter-description')) {
+            document.getElementById('form-encounter-description').value = state.description;
+        }
+        if (document.getElementById('form-encounter-flavor')) {
+            document.getElementById('form-encounter-flavor').value = state.flavor;
+        }
+        if (document.getElementById('form-encounter-tags')) {
+            document.getElementById('form-encounter-tags').value = state.tags;
+        }
+
+        // Trigger type change to show correct fields
+        updateEncounterFormType(state.type);
+
+        // Restore monsters
+        if (state.type === 'hostile' && encounter.monsters.length > 0) {
+            // Clear existing monster fields
+            document.getElementById('monsters-container').innerHTML = '';
+
+            // Add back all monsters
+            encounter.monsters.forEach((monster, index) => {
+                if (index > 0) {
+                    addMonster(); // Add fields for additional monsters
+                }
+            });
+
+            // Populate monster data
+            setTimeout(() => {
+                const monsterFields = document.querySelectorAll('#monsters-container .array-field');
+                encounter.monsters.forEach((monster, index) => {
+                    if (monsterFields[index]) {
+                        const field = monsterFields[index];
+                        const nameSelect = field.querySelector('.monster-name');
+                        const crSelect = field.querySelector('.monster-cr');
+                        const minInput = field.querySelector('.monster-min');
+                        const maxInput = field.querySelector('.monster-max');
+
+                        // Set CR first
+                        if (crSelect) crSelect.value = monster.cr;
+
+                        // Update monster dropdown based on CR
+                        updateMonsterDropdown(index);
+
+                        // Then set the monster name
+                        if (nameSelect) nameSelect.value = monster.name;
+
+                        // Set counts
+                        if (minInput) minInput.value = monster.count.min;
+                        if (maxInput) maxInput.value = monster.count.max;
+                    }
+                });
+            }, 100);
+        }
+
+        // Restore interaction suggestions
+        if (state.type !== 'hostile' && state.interactionSuggestions.length > 0) {
+            // Clear existing interaction fields
+            document.getElementById('interactions-container').innerHTML = '';
+
+            // Add back all interactions
+            state.interactionSuggestions.forEach((suggestion, index) => {
+                if (index > 0) {
+                    addInteraction();
+                }
+            });
+
+            // Populate interaction data
+            setTimeout(() => {
+                const interactionFields = document.querySelectorAll('#interactions-container .array-field');
+                state.interactionSuggestions.forEach((suggestion, index) => {
+                    if (interactionFields[index]) {
+                        const textarea = interactionFields[index].querySelector('.interaction-text');
+                        if (textarea) {
+                            textarea.value = suggestion;
+                        }
+                    }
+                });
+            }, 100);
+        }
+    }, 100);
+}
+
+/**
  * Update encounter form when type changes
  */
 function updateEncounterFormType(newType) {
@@ -1148,21 +1413,23 @@ function addMonster() {
     const crValues = [0, 0.125, 0.25, 0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
     const crOptions = crValues.map(cr => `<option value="${cr}">${cr}</option>`).join('');
 
+    // Get monsters with CR <= 1 (default CR)
+    const defaultCR = 1;
+    const availableMonsters = monsters.filter(m => m.challenge_rating <= defaultCR);
+    const monsterOptions = availableMonsters.map(m =>
+        `<option value="${m.name}">${m.name} (CR ${m.challenge_rating})</option>`
+    ).join('');
+
     const monsterHTML = `
         <div class="array-field" data-monster-index="${index}">
             <div class="array-field-header">
                 <h4>Monster ${index + 1}</h4>
                 <button type="button" class="btn-remove" onclick="removeMonster(${index})">Remove</button>
             </div>
-            <div class="form-group" data-field="monster_${index}_name">
-                <label>Monster Name</label>
-                <input type="text" class="monster-name" placeholder="e.g., Goblin">
-                <div class="form-error"></div>
-            </div>
             <div class="form-row-3">
                 <div class="form-group" data-field="monster_${index}_cr">
                     <label>CR</label>
-                    <select class="monster-cr">
+                    <select class="monster-cr" onchange="updateMonsterDropdown(${index})">
                         ${crOptions}
                     </select>
                     <div class="form-error"></div>
@@ -1177,10 +1444,51 @@ function addMonster() {
                     <input type="number" class="monster-max" min="1" value="1">
                 </div>
             </div>
+            <div class="form-group" data-field="monster_${index}_name">
+                <label>Select Monster</label>
+                <select class="monster-name">
+                    <option value="">-- Select a Monster --</option>
+                    ${monsterOptions}
+                </select>
+                <div class="form-error"></div>
+            </div>
         </div>
     `;
 
     container.insertAdjacentHTML('beforeend', monsterHTML);
+}
+
+/**
+ * Update monster dropdown based on selected CR
+ */
+function updateMonsterDropdown(monsterIndex) {
+    const monsterField = document.querySelector(`[data-monster-index="${monsterIndex}"]`);
+    if (!monsterField) return;
+
+    const crSelect = monsterField.querySelector('.monster-cr');
+    const monsterSelect = monsterField.querySelector('.monster-name');
+
+    if (!crSelect || !monsterSelect) return;
+
+    const selectedCR = parseFloat(crSelect.value);
+    const currentMonsterName = monsterSelect.value;
+
+    // Filter monsters by CR (equal to or lower than selected CR)
+    const availableMonsters = monsters.filter(m => m.challenge_rating <= selectedCR);
+
+    // Rebuild dropdown options
+    let options = '<option value="">-- Select a Monster --</option>';
+    availableMonsters.forEach(m => {
+        const selected = m.name === currentMonsterName ? 'selected' : '';
+        options += `<option value="${m.name}" ${selected}>${m.name} (CR ${m.challenge_rating})</option>`;
+    });
+
+    monsterSelect.innerHTML = options;
+
+    // If the previously selected monster is no longer valid for the new CR, reset to empty
+    if (currentMonsterName && !availableMonsters.find(m => m.name === currentMonsterName)) {
+        monsterSelect.value = '';
+    }
 }
 
 /**
@@ -1618,6 +1926,1116 @@ function openEncounterManagement() {
 }
 
 /**
+ * Open monster management view
+ */
+function openMonsterManagement() {
+    let tableHTML = `
+        <div class="search-box">
+            <input type="text" id="monster-search" placeholder="Search monsters..." onkeyup="filterMonsterTable()">
+        </div>
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Size</th>
+                    <th>Type</th>
+                    <th>CR</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="monster-table-body">
+    `;
+
+    monsters.forEach(monster => {
+        tableHTML += `
+            <tr data-monster-id="${monster.name}">
+                <td>${monster.name}</td>
+                <td>${monster.size}</td>
+                <td>${monster.type}${monster.subtype ? ` (${monster.subtype})` : ''}</td>
+                <td>${monster.challenge_rating}</td>
+                <td class="actions">
+                    <button class="btn-icon" onclick="editMonster('${monster.name.replace(/'/g, "\\'")}')" title="Edit">✏️</button>
+                    <button class="btn-icon delete" onclick="deleteMonster('${monster.name.replace(/'/g, "\\'")}')" title="Delete">🗑️</button>
+                </td>
+            </tr>
+        `;
+    });
+
+    tableHTML += `
+            </tbody>
+        </table>
+        <div style="margin-top: 20px;">
+            <button class="btn btn-primary" onclick="openMonsterForm()">+ Create Monster</button>
+        </div>
+    `;
+
+    // Open modal without save button
+    openModal('Manage Monsters', tableHTML, null);
+}
+
+/**
+ * Filter monster table based on search
+ */
+function filterMonsterTable() {
+    const searchTerm = document.getElementById('monster-search').value.toLowerCase();
+    const rows = document.querySelectorAll('#monster-table-body tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchTerm) ? '' : 'none';
+    });
+}
+
+/**
+ * Edit a monster
+ */
+function editMonster(monsterName) {
+    const monster = monsters.find(m => m.name === monsterName);
+    if (monster) {
+        closeModal(); // Close management view
+        setTimeout(() => openMonsterForm(monster), 300);
+    }
+}
+
+/**
+ * Delete a monster
+ */
+function deleteMonster(monsterName) {
+    // Check if monster is referenced in any encounters
+    const referencedEncounters = encounters.filter(enc => {
+        if (enc.type === 'hostile' && enc.monsters) {
+            return enc.monsters.some(m => m.name === monsterName);
+        }
+        return false;
+    });
+
+    if (referencedEncounters.length > 0) {
+        const encounterNames = referencedEncounters.map(e => e.name).join(', ');
+        alert(`Cannot delete monster "${monsterName}". It is referenced in the following encounters: ${encounterNames}\n\nPlease remove the monster from these encounters first.`);
+        return;
+    }
+
+    // Confirm deletion
+    showConfirmModal(
+        'Delete Monster',
+        `Are you sure you want to delete "${monsterName}"?`,
+        () => {
+            const index = monsters.findIndex(m => m.name === monsterName);
+            if (index !== -1) {
+                monsters.splice(index, 1);
+                saveMonsters();
+                closeConfirmModal();
+                closeModal(); // Close management view
+                setTimeout(() => openMonsterManagement(), 300); // Reopen to show updated list
+            }
+        }
+    );
+}
+
+/**
+ * Calculate ability modifier from score
+ * Note: CR_TO_XP is already defined in utils/difficulty-calculator.js
+ */
+function getModifierText(score) {
+    const mod = Math.floor((score - 10) / 2);
+    return `(${mod >= 0 ? '+' : ''}${mod})`;
+}
+
+/**
+ * Update ability modifier display
+ */
+function updateAbilityModifier(ability) {
+    const input = document.getElementById(`form-monster-${ability}`);
+    const modDisplay = document.getElementById(`modifier-${ability}`);
+    if (input && modDisplay) {
+        modDisplay.textContent = getModifierText(parseInt(input.value) || 10);
+    }
+}
+
+/**
+ * Update XP from CR selection
+ */
+function updateXPFromCR() {
+    const crSelect = document.getElementById('form-monster-cr');
+    const xpInput = document.getElementById('form-monster-xp');
+    if (crSelect && xpInput) {
+        xpInput.value = CR_TO_XP[parseFloat(crSelect.value)] || 0;
+    }
+}
+
+/**
+ * Toggle legendary actions section
+ */
+function toggleLegendaryActions() {
+    const checkbox = document.getElementById('form-monster-legendary');
+    const section = document.getElementById('legendary-section');
+    if (checkbox && section) {
+        section.style.display = checkbox.checked ? 'block' : 'none';
+    }
+}
+
+/**
+ * Open monster form for creating or editing a monster
+ * @param {Object} monsterData - Existing monster data for editing, null for creation
+ * @param {Object} options - Optional configuration (prefillName, isInline, onSuccess)
+ */
+function openMonsterForm(monsterData = null, options = {}) {
+    const isEdit = monsterData !== null;
+    const title = isEdit ? 'Edit Monster' : 'Create New Monster';
+    const formHTML = buildMonsterForm(monsterData, options);
+
+    openModal(title, formHTML, () => {
+        return saveMonsterFromForm(isEdit, monsterData ? monsterData.name : null, options);
+    });
+
+    // Initialize dynamic fields after modal is opened
+    setTimeout(() => {
+        initializeMonsterFormFields(monsterData);
+    }, 50);
+}
+
+/**
+ * Initialize monster form dynamic fields with existing data
+ */
+function initializeMonsterFormFields(monsterData) {
+    if (!monsterData) {
+        // For new monsters, add one empty action field
+        addAction();
+        return;
+    }
+
+    // Populate saving throws
+    if (monsterData.saving_throws && Object.keys(monsterData.saving_throws).length > 0) {
+        Object.entries(monsterData.saving_throws).forEach(([ability, bonus]) => {
+            addSavingThrow();
+            const fields = document.querySelectorAll('#saving-throws-container .array-field');
+            const lastField = fields[fields.length - 1];
+            lastField.querySelector('.save-ability').value = ability;
+            lastField.querySelector('.save-bonus').value = bonus;
+        });
+    }
+
+    // Populate skills
+    if (monsterData.skills && Object.keys(monsterData.skills).length > 0) {
+        Object.entries(monsterData.skills).forEach(([skill, bonus]) => {
+            addSkill();
+            const fields = document.querySelectorAll('#skills-container .array-field');
+            const lastField = fields[fields.length - 1];
+            lastField.querySelector('.skill-name').value = skill;
+            lastField.querySelector('.skill-bonus').value = bonus;
+        });
+    }
+
+    // Populate special traits
+    if (monsterData.special_traits && monsterData.special_traits.length > 0) {
+        monsterData.special_traits.forEach(trait => {
+            addTrait();
+            const fields = document.querySelectorAll('#traits-container .array-field');
+            const lastField = fields[fields.length - 1];
+            lastField.querySelector('.trait-name').value = trait.name;
+            lastField.querySelector('.trait-description').value = trait.description;
+        });
+    }
+
+    // Populate actions
+    if (monsterData.actions && monsterData.actions.length > 0) {
+        monsterData.actions.forEach(action => {
+            addAction();
+            const fields = document.querySelectorAll('#actions-container .array-field');
+            const lastField = fields[fields.length - 1];
+            lastField.querySelector('.action-name').value = action.name;
+            lastField.querySelector('.action-description').value = action.description;
+        });
+    } else {
+        // Add one empty action field if none exist
+        addAction();
+    }
+
+    // Populate reactions
+    if (monsterData.reactions && monsterData.reactions.length > 0) {
+        monsterData.reactions.forEach(reaction => {
+            addReaction();
+            const fields = document.querySelectorAll('#reactions-container .array-field');
+            const lastField = fields[fields.length - 1];
+            lastField.querySelector('.reaction-name').value = reaction.name;
+            lastField.querySelector('.reaction-description').value = reaction.description;
+        });
+    }
+
+    // Populate legendary actions
+    if (monsterData.legendary_actions && monsterData.legendary_actions.actions) {
+        monsterData.legendary_actions.actions.forEach(action => {
+            addLegendaryAction();
+            const fields = document.querySelectorAll('#legendary-actions-container .array-field');
+            const lastField = fields[fields.length - 1];
+            lastField.querySelector('.legendary-action-name').value = action.name;
+            lastField.querySelector('.legendary-action-description').value = action.description;
+        });
+    }
+}
+
+/**
+ * Build monster form HTML
+ * @param {Object} monsterData - Existing monster data for editing, null for creation
+ * @param {Object} options - Optional configuration (prefillName, isInline)
+ */
+function buildMonsterForm(monsterData = null, options = {}) {
+    const isEdit = monsterData !== null;
+    const monster = monsterData || {
+        name: options.prefillName || '',
+        size: 'Medium',
+        type: 'humanoid',
+        subtype: null,
+        alignment: 'unaligned',
+        armor_class: 10,
+        hit_points: { average: 10, formula: '2d8' },
+        speed: { walk: 30, fly: null, swim: null, climb: null, burrow: null },
+        ability_scores: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+        saving_throws: {},
+        skills: {},
+        damage_vulnerabilities: [],
+        damage_resistances: [],
+        damage_immunities: [],
+        condition_immunities: [],
+        senses: { passive_perception: 10 },
+        languages: [],
+        challenge_rating: 1,
+        experience_points: 200,
+        special_traits: [],
+        actions: [{ name: '', description: '' }],
+        reactions: [],
+        legendary_actions: null
+    };
+
+    let formHTML = `
+        <!-- Section 1: Basic Information -->
+        <div class="form-section">
+            <h3>Basic Information</h3>
+
+            <div class="form-group" data-field="name">
+                <label for="form-monster-name">Name *</label>
+                <input type="text" id="form-monster-name" value="${monster.name}"
+                       ${isEdit ? 'readonly' : ''}
+                       placeholder="e.g., Goblin">
+                <div class="form-error"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" data-field="size">
+                    <label for="form-monster-size">Size *</label>
+                    <select id="form-monster-size">
+                        ${['Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan']
+                            .map(s => `<option value="${s}" ${s === monster.size ? 'selected' : ''}>${s}</option>`)
+                            .join('')}
+                    </select>
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="form-group" data-field="type">
+                    <label for="form-monster-type">Type *</label>
+                    <input type="text" id="form-monster-type" value="${monster.type}"
+                           placeholder="e.g., humanoid, beast, dragon">
+                    <div class="form-error"></div>
+                </div>
+            </div>
+
+            <div class="form-group" data-field="subtype">
+                <label for="form-monster-subtype">Subtype (optional)</label>
+                <input type="text" id="form-monster-subtype" value="${monster.subtype || ''}"
+                       placeholder="e.g., goblinoid">
+                <div class="form-error"></div>
+            </div>
+
+            <div class="form-group" data-field="alignment">
+                <label for="form-monster-alignment">Alignment *</label>
+                <input type="text" id="form-monster-alignment" value="${monster.alignment}"
+                       placeholder="e.g., neutral evil, unaligned">
+                <div class="form-error"></div>
+            </div>
+        </div>
+
+        <!-- Section 2: Combat Statistics -->
+        <div class="form-section">
+            <h3>Combat Statistics</h3>
+
+            <div class="form-row">
+                <div class="form-group" data-field="armor_class">
+                    <label for="form-monster-ac">Armor Class *</label>
+                    <input type="number" id="form-monster-ac" min="0" max="30"
+                           value="${monster.armor_class}">
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="form-group" data-field="hit_points_average">
+                    <label for="form-monster-hp-avg">Hit Points (Avg) *</label>
+                    <input type="number" id="form-monster-hp-avg" min="1"
+                           value="${monster.hit_points.average}">
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="form-group" data-field="hit_points_formula">
+                    <label for="form-monster-hp-formula">HP Formula *</label>
+                    <input type="text" id="form-monster-hp-formula"
+                           value="${monster.hit_points.formula}"
+                           placeholder="e.g., 2d8 + 2">
+                    <div class="form-error"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" data-field="speed_walk">
+                    <label for="form-monster-speed-walk">Walk Speed (ft.) *</label>
+                    <input type="number" id="form-monster-speed-walk" min="0"
+                           value="${monster.speed.walk || ''}">
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="form-group" data-field="speed_fly">
+                    <label for="form-monster-speed-fly">Fly (optional)</label>
+                    <input type="number" id="form-monster-speed-fly" min="0"
+                           value="${monster.speed.fly || ''}"
+                           placeholder="ft.">
+                </div>
+
+                <div class="form-group" data-field="speed_swim">
+                    <label for="form-monster-speed-swim">Swim (optional)</label>
+                    <input type="number" id="form-monster-speed-swim" min="0"
+                           value="${monster.speed.swim || ''}"
+                           placeholder="ft.">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" data-field="speed_climb">
+                    <label for="form-monster-speed-climb">Climb (optional)</label>
+                    <input type="number" id="form-monster-speed-climb" min="0"
+                           value="${monster.speed.climb || ''}"
+                           placeholder="ft.">
+                </div>
+
+                <div class="form-group" data-field="speed_burrow">
+                    <label for="form-monster-speed-burrow">Burrow (optional)</label>
+                    <input type="number" id="form-monster-speed-burrow" min="0"
+                           value="${monster.speed.burrow || ''}"
+                           placeholder="ft.">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Ability Scores -->
+        <div class="form-section">
+            <h3>Ability Scores</h3>
+            <div class="ability-scores-grid">
+                ${['str', 'dex', 'con', 'int', 'wis', 'cha'].map(ability => `
+                    <div class="form-group" data-field="ability_${ability}">
+                        <label for="form-monster-${ability}">${ability.toUpperCase()} *</label>
+                        <input type="number" id="form-monster-${ability}"
+                               class="ability-score-input" data-ability="${ability}"
+                               min="1" max="30" value="${monster.ability_scores[ability]}"
+                               onchange="updateAbilityModifier('${ability}')">
+                        <div class="ability-modifier" id="modifier-${ability}">
+                            ${getModifierText(monster.ability_scores[ability])}
+                        </div>
+                        <div class="form-error"></div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+
+        <!-- Section 4: Skills & Saving Throws -->
+        <div class="form-section">
+            <h3>Skills & Saving Throws (optional)</h3>
+
+            <div class="form-subsection">
+                <h4>Saving Throws</h4>
+                <div id="saving-throws-container">
+                    <!-- Dynamic saving throws will be added here -->
+                </div>
+                <button type="button" class="btn-add" onclick="addSavingThrow()">+ Add Saving Throw</button>
+            </div>
+
+            <div class="form-subsection">
+                <h4>Skills</h4>
+                <div id="skills-container">
+                    <!-- Dynamic skills will be added here -->
+                </div>
+                <button type="button" class="btn-add" onclick="addSkill()">+ Add Skill</button>
+            </div>
+        </div>
+
+        <!-- Section 5: Resistances & Immunities -->
+        <div class="form-section">
+            <h3>Resistances & Immunities (optional)</h3>
+
+            <div class="form-group" data-field="damage_vulnerabilities">
+                <label for="form-monster-vuln">Damage Vulnerabilities</label>
+                <input type="text" id="form-monster-vuln"
+                       value="${(monster.damage_vulnerabilities || []).join(', ')}"
+                       placeholder="e.g., fire, cold">
+                <div class="form-help">Comma-separated</div>
+            </div>
+
+            <div class="form-group" data-field="damage_resistances">
+                <label for="form-monster-resist">Damage Resistances</label>
+                <input type="text" id="form-monster-resist"
+                       value="${(monster.damage_resistances || []).join(', ')}"
+                       placeholder="e.g., bludgeoning, piercing">
+                <div class="form-help">Comma-separated</div>
+            </div>
+
+            <div class="form-group" data-field="damage_immunities">
+                <label for="form-monster-dmg-immune">Damage Immunities</label>
+                <input type="text" id="form-monster-dmg-immune"
+                       value="${(monster.damage_immunities || []).join(', ')}"
+                       placeholder="e.g., poison, fire">
+                <div class="form-help">Comma-separated</div>
+            </div>
+
+            <div class="form-group" data-field="condition_immunities">
+                <label for="form-monster-cond-immune">Condition Immunities</label>
+                <input type="text" id="form-monster-cond-immune"
+                       value="${(monster.condition_immunities || []).join(', ')}"
+                       placeholder="e.g., charmed, frightened">
+                <div class="form-help">Comma-separated</div>
+            </div>
+        </div>
+
+        <!-- Section 6: Senses & Languages -->
+        <div class="form-section">
+            <h3>Senses & Languages</h3>
+
+            <div class="form-row">
+                <div class="form-group" data-field="senses_darkvision">
+                    <label for="form-monster-darkvision">Darkvision (ft.)</label>
+                    <input type="number" id="form-monster-darkvision" min="0"
+                           value="${monster.senses.darkvision || ''}"
+                           placeholder="e.g., 60">
+                </div>
+
+                <div class="form-group" data-field="senses_blindsight">
+                    <label for="form-monster-blindsight">Blindsight (ft.)</label>
+                    <input type="number" id="form-monster-blindsight" min="0"
+                           value="${monster.senses.blindsight || ''}"
+                           placeholder="e.g., 30">
+                </div>
+
+                <div class="form-group" data-field="senses_tremorsense">
+                    <label for="form-monster-tremorsense">Tremorsense (ft.)</label>
+                    <input type="number" id="form-monster-tremorsense" min="0"
+                           value="${monster.senses.tremorsense || ''}"
+                           placeholder="e.g., 60">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" data-field="senses_truesight">
+                    <label for="form-monster-truesight">Truesight (ft.)</label>
+                    <input type="number" id="form-monster-truesight" min="0"
+                           value="${monster.senses.truesight || ''}"
+                           placeholder="e.g., 120">
+                </div>
+
+                <div class="form-group" data-field="senses_passive_perception">
+                    <label for="form-monster-passive">Passive Perception *</label>
+                    <input type="number" id="form-monster-passive" min="0" max="30"
+                           value="${monster.senses.passive_perception}">
+                    <div class="form-error"></div>
+                </div>
+            </div>
+
+            <div class="form-group" data-field="languages">
+                <label for="form-monster-languages">Languages</label>
+                <input type="text" id="form-monster-languages"
+                       value="${(monster.languages || []).join(', ')}"
+                       placeholder="e.g., Common, Goblin">
+                <div class="form-help">Comma-separated, or use '—' for none</div>
+            </div>
+        </div>
+
+        <!-- Section 7: Challenge Rating -->
+        <div class="form-section">
+            <h3>Challenge Rating</h3>
+
+            <div class="form-row">
+                <div class="form-group" data-field="challenge_rating">
+                    <label for="form-monster-cr">Challenge Rating *</label>
+                    <select id="form-monster-cr" onchange="updateXPFromCR()">
+                        ${[0, 0.125, 0.25, 0.5, ...Array.from({length: 30}, (_, i) => i + 1)]
+                            .map(cr => `<option value="${cr}" ${cr === monster.challenge_rating ? 'selected' : ''}>${cr}</option>`)
+                            .join('')}
+                    </select>
+                    <div class="form-error"></div>
+                </div>
+
+                <div class="form-group" data-field="experience_points">
+                    <label for="form-monster-xp">Experience Points *</label>
+                    <input type="number" id="form-monster-xp" min="0"
+                           value="${monster.experience_points}">
+                    <div class="form-help">Auto-filled from CR</div>
+                    <div class="form-error"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Special Traits -->
+        <div class="form-section">
+            <h3>Special Traits (optional)</h3>
+            <div id="traits-container">
+                <!-- Dynamic traits will be added here -->
+            </div>
+            <button type="button" class="btn-add" onclick="addTrait()">+ Add Trait</button>
+        </div>
+
+        <!-- Section 9: Actions -->
+        <div class="form-section">
+            <h3>Actions (at least 1 required)</h3>
+            <div id="actions-container">
+                <!-- Dynamic actions will be added here -->
+            </div>
+            <button type="button" class="btn-add" onclick="addAction()">+ Add Action</button>
+        </div>
+
+        <!-- Section 10: Reactions -->
+        <div class="form-section">
+            <h3>Reactions (optional)</h3>
+            <div id="reactions-container">
+                <!-- Dynamic reactions will be added here -->
+            </div>
+            <button type="button" class="btn-add" onclick="addReaction()">+ Add Reaction</button>
+        </div>
+
+        <!-- Section 11: Legendary Actions -->
+        <div class="form-section">
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="form-monster-legendary"
+                           onchange="toggleLegendaryActions()"
+                           ${monster.legendary_actions ? 'checked' : ''}>
+                    Has Legendary Actions
+                </label>
+            </div>
+
+            <div id="legendary-section" style="display: ${monster.legendary_actions ? 'block' : 'none'};">
+                <div class="form-group" data-field="legendary_description">
+                    <label for="form-monster-legendary-desc">Legendary Actions Description</label>
+                    <textarea id="form-monster-legendary-desc" rows="3"
+                              placeholder="e.g., The dragon can take 3 legendary actions...">${monster.legendary_actions?.description || ''}</textarea>
+                    <div class="form-error"></div>
+                </div>
+
+                <div id="legendary-actions-container">
+                    <!-- Dynamic legendary actions will be added here -->
+                </div>
+                <button type="button" class="btn-add" onclick="addLegendaryAction()">+ Add Legendary Action</button>
+            </div>
+        </div>
+    `;
+
+    return formHTML;
+}
+
+/**
+ * Add saving throw field
+ */
+function addSavingThrow() {
+    const container = document.getElementById('saving-throws-container');
+    const index = container.children.length;
+
+    const fieldHTML = `
+        <div class="array-field" data-index="${index}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ability</label>
+                    <select class="save-ability">
+                        <option value="str">STR</option>
+                        <option value="dex">DEX</option>
+                        <option value="con">CON</option>
+                        <option value="int">INT</option>
+                        <option value="wis">WIS</option>
+                        <option value="cha">CHA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Bonus</label>
+                    <input type="number" class="save-bonus" placeholder="e.g., 4">
+                </div>
+                <button type="button" class="btn-remove" onclick="removeSavingThrow(${index})">Remove</button>
+            </div>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHTML);
+}
+
+/**
+ * Remove saving throw field
+ */
+function removeSavingThrow(index) {
+    const field = document.querySelector(`#saving-throws-container .array-field[data-index="${index}"]`);
+    if (field) {
+        field.remove();
+    }
+}
+
+/**
+ * Add skill field
+ */
+function addSkill() {
+    const container = document.getElementById('skills-container');
+    const index = container.children.length;
+
+    const fieldHTML = `
+        <div class="array-field" data-index="${index}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Skill Name</label>
+                    <input type="text" class="skill-name" placeholder="e.g., perception, stealth">
+                </div>
+                <div class="form-group">
+                    <label>Bonus</label>
+                    <input type="number" class="skill-bonus" placeholder="e.g., 3">
+                </div>
+                <button type="button" class="btn-remove" onclick="removeSkill(${index})">Remove</button>
+            </div>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHTML);
+}
+
+/**
+ * Remove skill field
+ */
+function removeSkill(index) {
+    const field = document.querySelector(`#skills-container .array-field[data-index="${index}"]`);
+    if (field) {
+        field.remove();
+    }
+}
+
+/**
+ * Add trait field
+ */
+function addTrait() {
+    const container = document.getElementById('traits-container');
+    const index = container.children.length;
+
+    const fieldHTML = `
+        <div class="array-field" data-index="${index}">
+            <div class="form-group">
+                <label>Trait Name</label>
+                <input type="text" class="trait-name" placeholder="e.g., Pack Tactics">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="trait-description" rows="3" placeholder="Describe the trait..."></textarea>
+            </div>
+            <button type="button" class="btn-remove" onclick="removeTrait(${index})">Remove</button>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHTML);
+}
+
+/**
+ * Remove trait field
+ */
+function removeTrait(index) {
+    const field = document.querySelector(`#traits-container .array-field[data-index="${index}"]`);
+    if (field) {
+        field.remove();
+    }
+}
+
+/**
+ * Add action field
+ */
+function addAction() {
+    const container = document.getElementById('actions-container');
+    const index = container.children.length;
+
+    const fieldHTML = `
+        <div class="array-field" data-index="${index}">
+            <div class="form-group">
+                <label>Action Name</label>
+                <input type="text" class="action-name" placeholder="e.g., Bite, Multiattack">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="action-description" rows="3" placeholder="Describe the action..."></textarea>
+            </div>
+            <button type="button" class="btn-remove" onclick="removeAction(${index})">Remove</button>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHTML);
+}
+
+/**
+ * Remove action field
+ */
+function removeAction(index) {
+    const field = document.querySelector(`#actions-container .array-field[data-index="${index}"]`);
+    if (field) {
+        field.remove();
+    }
+}
+
+/**
+ * Add reaction field
+ */
+function addReaction() {
+    const container = document.getElementById('reactions-container');
+    const index = container.children.length;
+
+    const fieldHTML = `
+        <div class="array-field" data-index="${index}">
+            <div class="form-group">
+                <label>Reaction Name</label>
+                <input type="text" class="reaction-name" placeholder="e.g., Parry">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="reaction-description" rows="3" placeholder="Describe the reaction..."></textarea>
+            </div>
+            <button type="button" class="btn-remove" onclick="removeReaction(${index})">Remove</button>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHTML);
+}
+
+/**
+ * Remove reaction field
+ */
+function removeReaction(index) {
+    const field = document.querySelector(`#reactions-container .array-field[data-index="${index}"]`);
+    if (field) {
+        field.remove();
+    }
+}
+
+/**
+ * Add legendary action field
+ */
+function addLegendaryAction() {
+    const container = document.getElementById('legendary-actions-container');
+    const index = container.children.length;
+
+    const fieldHTML = `
+        <div class="array-field" data-index="${index}">
+            <div class="form-group">
+                <label>Action Name</label>
+                <input type="text" class="legendary-action-name" placeholder="e.g., Wing Attack">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="legendary-action-description" rows="3" placeholder="Describe the legendary action..."></textarea>
+            </div>
+            <button type="button" class="btn-remove" onclick="removeLegendaryAction(${index})">Remove</button>
+        </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', fieldHTML);
+}
+
+/**
+ * Remove legendary action field
+ */
+function removeLegendaryAction(index) {
+    const field = document.querySelector(`#legendary-actions-container .array-field[data-index="${index}"]`);
+    if (field) {
+        field.remove();
+    }
+}
+
+/**
+ * Validate monster data
+ * @param {Object} monsterData - Monster data to validate
+ * @param {boolean} isEdit - Whether this is an edit operation
+ * @returns {Object} - Error object with field names as keys
+ */
+function validateMonster(monsterData, isEdit = false) {
+    const errors = {};
+
+    // Name validation
+    if (!monsterData.name || monsterData.name.trim() === '') {
+        errors.name = 'Name is required';
+    } else if (!isEdit && monsters.find(m => m.name === monsterData.name)) {
+        errors.name = 'Monster name already exists';
+    }
+
+    // Size validation
+    const validSizes = ['Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan'];
+    if (!validSizes.includes(monsterData.size)) {
+        errors.size = 'Valid size is required';
+    }
+
+    // Type validation
+    if (!monsterData.type || monsterData.type.trim() === '') {
+        errors.type = 'Type is required';
+    }
+
+    // Alignment validation
+    if (!monsterData.alignment || monsterData.alignment.trim() === '') {
+        errors.alignment = 'Alignment is required';
+    }
+
+    // AC validation
+    if (monsterData.armor_class === undefined || monsterData.armor_class < 0 || monsterData.armor_class > 30) {
+        errors.armor_class = 'Armor class must be between 0 and 30';
+    }
+
+    // HP validation
+    if (!monsterData.hit_points.average || monsterData.hit_points.average < 1) {
+        errors.hit_points_average = 'Hit points must be at least 1';
+    }
+    if (!monsterData.hit_points.formula || monsterData.hit_points.formula.trim() === '') {
+        errors.hit_points_formula = 'HP formula is required (e.g., 2d8 + 2)';
+    }
+
+    // Speed validation
+    if (!monsterData.speed.walk || monsterData.speed.walk < 0) {
+        errors.speed_walk = 'Walk speed is required and must be positive';
+    }
+
+    // Ability scores validation
+    ['str', 'dex', 'con', 'int', 'wis', 'cha'].forEach(ability => {
+        const score = monsterData.ability_scores[ability];
+        if (score === undefined || score < 1 || score > 30) {
+            errors[`ability_${ability}`] = `${ability.toUpperCase()} must be between 1 and 30`;
+        }
+    });
+
+    // Passive perception validation
+    if (monsterData.senses.passive_perception === undefined || monsterData.senses.passive_perception < 0) {
+        errors.senses_passive_perception = 'Passive perception is required';
+    }
+
+    // CR validation
+    const validCRs = [0, 0.125, 0.25, 0.5, ...Array.from({length: 30}, (_, i) => i + 1)];
+    if (!validCRs.includes(monsterData.challenge_rating)) {
+        errors.challenge_rating = 'Valid challenge rating is required';
+    }
+
+    // XP validation
+    if (monsterData.experience_points === undefined || monsterData.experience_points < 0) {
+        errors.experience_points = 'Experience points must be 0 or positive';
+    }
+
+    // Actions validation
+    if (!monsterData.actions || monsterData.actions.length === 0) {
+        errors.actions = 'At least one action is required';
+    } else {
+        let hasValidAction = false;
+        monsterData.actions.forEach((action, index) => {
+            if (action.name && action.name.trim() !== '' && action.description && action.description.trim() !== '') {
+                hasValidAction = true;
+            }
+        });
+        if (!hasValidAction) {
+            errors.actions = 'At least one action with name and description is required';
+        }
+    }
+
+    return errors;
+}
+
+/**
+ * Save monster from form
+ * @param {boolean} isEdit - Whether this is an edit operation
+ * @param {string} originalName - Original monster name for edits
+ * @param {Object} options - Optional configuration (isInline, onSuccess)
+ */
+function saveMonsterFromForm(isEdit, originalName, options = {}) {
+    // 1. COLLECT ALL FORM DATA
+    const nameElement = document.getElementById('form-monster-name');
+    const sizeElement = document.getElementById('form-monster-size');
+    const typeElement = document.getElementById('form-monster-type');
+    const subtypeElement = document.getElementById('form-monster-subtype');
+    const alignmentElement = document.getElementById('form-monster-alignment');
+    const acElement = document.getElementById('form-monster-ac');
+    const hpAvgElement = document.getElementById('form-monster-hp-avg');
+    const hpFormulaElement = document.getElementById('form-monster-hp-formula');
+    const speedWalkElement = document.getElementById('form-monster-speed-walk');
+    const speedFlyElement = document.getElementById('form-monster-speed-fly');
+    const speedSwimElement = document.getElementById('form-monster-speed-swim');
+    const speedClimbElement = document.getElementById('form-monster-speed-climb');
+    const speedBurrowElement = document.getElementById('form-monster-speed-burrow');
+    const vulnElement = document.getElementById('form-monster-vuln');
+    const resistElement = document.getElementById('form-monster-resist');
+    const dmgImmuneElement = document.getElementById('form-monster-dmg-immune');
+    const condImmuneElement = document.getElementById('form-monster-cond-immune');
+    const darkvisionElement = document.getElementById('form-monster-darkvision');
+    const blindsightElement = document.getElementById('form-monster-blindsight');
+    const tremorsenseElement = document.getElementById('form-monster-tremorsense');
+    const truesightElement = document.getElementById('form-monster-truesight');
+    const passiveElement = document.getElementById('form-monster-passive');
+    const languagesElement = document.getElementById('form-monster-languages');
+    const crElement = document.getElementById('form-monster-cr');
+    const xpElement = document.getElementById('form-monster-xp');
+    const legendaryCheckbox = document.getElementById('form-monster-legendary');
+    const legendaryDescElement = document.getElementById('form-monster-legendary-desc');
+
+    // Check all required elements exist
+    if (!nameElement || !sizeElement || !typeElement || !alignmentElement || !acElement ||
+        !hpAvgElement || !hpFormulaElement || !speedWalkElement || !passiveElement ||
+        !crElement || !xpElement) {
+        alert('Error: Form elements not found.');
+        return false;
+    }
+
+    // 2. PARSE DATA
+    const monsterData = {
+        name: (nameElement.value || '').trim(),
+        size: sizeElement.value,
+        type: (typeElement.value || '').trim(),
+        subtype: (subtypeElement.value || '').trim() || null,
+        alignment: (alignmentElement.value || '').trim(),
+        armor_class: parseInt(acElement.value),
+        hit_points: {
+            average: parseInt(hpAvgElement.value),
+            formula: (hpFormulaElement.value || '').trim()
+        },
+        speed: {
+            walk: parseInt(speedWalkElement.value) || null,
+            fly: parseInt(speedFlyElement.value) || null,
+            swim: parseInt(speedSwimElement.value) || null,
+            climb: parseInt(speedClimbElement.value) || null,
+            burrow: parseInt(speedBurrowElement.value) || null
+        },
+        ability_scores: {
+            str: parseInt(document.getElementById('form-monster-str').value),
+            dex: parseInt(document.getElementById('form-monster-dex').value),
+            con: parseInt(document.getElementById('form-monster-con').value),
+            int: parseInt(document.getElementById('form-monster-int').value),
+            wis: parseInt(document.getElementById('form-monster-wis').value),
+            cha: parseInt(document.getElementById('form-monster-cha').value)
+        },
+        saving_throws: {},
+        skills: {},
+        damage_vulnerabilities: (vulnElement.value || '').split(',').map(v => v.trim()).filter(v => v !== ''),
+        damage_resistances: (resistElement.value || '').split(',').map(r => r.trim()).filter(r => r !== ''),
+        damage_immunities: (dmgImmuneElement.value || '').split(',').map(d => d.trim()).filter(d => d !== ''),
+        condition_immunities: (condImmuneElement.value || '').split(',').map(c => c.trim()).filter(c => c !== ''),
+        senses: {
+            darkvision: parseInt(darkvisionElement.value) || null,
+            blindsight: parseInt(blindsightElement.value) || null,
+            tremorsense: parseInt(tremorsenseElement.value) || null,
+            truesight: parseInt(truesightElement.value) || null,
+            passive_perception: parseInt(passiveElement.value)
+        },
+        languages: (languagesElement.value || '').split(',').map(l => l.trim()).filter(l => l !== ''),
+        challenge_rating: parseFloat(crElement.value),
+        experience_points: parseInt(xpElement.value),
+        special_traits: [],
+        actions: [],
+        reactions: [],
+        legendary_actions: null
+    };
+
+    // Collect saving throws
+    const saveFields = document.querySelectorAll('#saving-throws-container .array-field');
+    saveFields.forEach(field => {
+        const ability = field.querySelector('.save-ability').value;
+        const bonus = parseInt(field.querySelector('.save-bonus').value);
+        if (ability && !isNaN(bonus)) {
+            monsterData.saving_throws[ability] = bonus;
+        }
+    });
+
+    // Collect skills
+    const skillFields = document.querySelectorAll('#skills-container .array-field');
+    skillFields.forEach(field => {
+        const skillName = field.querySelector('.skill-name').value.trim();
+        const bonus = parseInt(field.querySelector('.skill-bonus').value);
+        if (skillName && !isNaN(bonus)) {
+            monsterData.skills[skillName] = bonus;
+        }
+    });
+
+    // Collect special traits
+    const traitFields = document.querySelectorAll('#traits-container .array-field');
+    traitFields.forEach(field => {
+        const name = field.querySelector('.trait-name').value.trim();
+        const description = field.querySelector('.trait-description').value.trim();
+        if (name && description) {
+            monsterData.special_traits.push({ name, description });
+        }
+    });
+
+    // Collect actions
+    const actionFields = document.querySelectorAll('#actions-container .array-field');
+    actionFields.forEach(field => {
+        const name = field.querySelector('.action-name').value.trim();
+        const description = field.querySelector('.action-description').value.trim();
+        if (name && description) {
+            monsterData.actions.push({ name, description });
+        }
+    });
+
+    // Collect reactions
+    const reactionFields = document.querySelectorAll('#reactions-container .array-field');
+    reactionFields.forEach(field => {
+        const name = field.querySelector('.reaction-name').value.trim();
+        const description = field.querySelector('.reaction-description').value.trim();
+        if (name && description) {
+            monsterData.reactions.push({ name, description });
+        }
+    });
+
+    // Collect legendary actions
+    if (legendaryCheckbox && legendaryCheckbox.checked) {
+        const legendaryActions = [];
+        const legendaryFields = document.querySelectorAll('#legendary-actions-container .array-field');
+        legendaryFields.forEach(field => {
+            const name = field.querySelector('.legendary-action-name').value.trim();
+            const description = field.querySelector('.legendary-action-description').value.trim();
+            if (name && description) {
+                legendaryActions.push({ name, description });
+            }
+        });
+
+        if (legendaryActions.length > 0) {
+            monsterData.legendary_actions = {
+                description: (legendaryDescElement.value || '').trim(),
+                actions: legendaryActions
+            };
+        }
+    }
+
+    // 3. VALIDATE
+    const errors = validateMonster(monsterData, isEdit);
+    if (displayFormErrors(errors)) {
+        return false; // Don't close modal
+    }
+
+    // 4. SAVE TO ARRAY
+    if (isEdit) {
+        const index = monsters.findIndex(m => m.name === originalName);
+        if (index !== -1) {
+            monsters[index] = monsterData;
+        }
+    } else {
+        monsters.push(monsterData);
+    }
+
+    // 5. PERSIST TO LOCALSTORAGE
+    saveMonsters();
+
+    // 6. HANDLE INLINE FLOW (if called from encounter form)
+    if (options.isInline && options.onSuccess) {
+        options.onSuccess(monsterData.name); // Callback to populate encounter form field
+    }
+
+    // 7. NOTIFY
+    alert(isEdit ? 'Monster updated successfully!' : 'Monster created successfully!');
+
+    // 8. RETURN TRUE to close modal
+    return true;
+}
+
+/**
  * Filter encounter table based on search
  */
 function filterEncounterTable() {
@@ -1778,37 +3196,54 @@ function executeImport() {
             if (!confirm('This will DELETE ALL existing data and replace it with the imported data. Are you sure?')) {
                 return;
             }
-            regions = importFileData.regions;
-            encounters = importFileData.encounters;
+            regions = importFileData.regions || [];
+            encounters = importFileData.encounters || [];
+            monsters = importFileData.monsters || [];
         } else {
             // Merge mode - add new, update existing
-            importFileData.regions.forEach(importedRegion => {
-                const existingIndex = regions.findIndex(r => r.id === importedRegion.id);
-                if (existingIndex !== -1) {
-                    regions[existingIndex] = importedRegion;
-                } else {
-                    regions.push(importedRegion);
-                }
-            });
+            if (importFileData.regions) {
+                importFileData.regions.forEach(importedRegion => {
+                    const existingIndex = regions.findIndex(r => r.id === importedRegion.id);
+                    if (existingIndex !== -1) {
+                        regions[existingIndex] = importedRegion;
+                    } else {
+                        regions.push(importedRegion);
+                    }
+                });
+            }
 
-            importFileData.encounters.forEach(importedEncounter => {
-                const existingIndex = encounters.findIndex(e => e.id === importedEncounter.id);
-                if (existingIndex !== -1) {
-                    encounters[existingIndex] = importedEncounter;
-                } else {
-                    encounters.push(importedEncounter);
-                }
-            });
+            if (importFileData.encounters) {
+                importFileData.encounters.forEach(importedEncounter => {
+                    const existingIndex = encounters.findIndex(e => e.id === importedEncounter.id);
+                    if (existingIndex !== -1) {
+                        encounters[existingIndex] = importedEncounter;
+                    } else {
+                        encounters.push(importedEncounter);
+                    }
+                });
+            }
+
+            if (importFileData.monsters) {
+                importFileData.monsters.forEach(importedMonster => {
+                    const existingIndex = monsters.findIndex(m => m.name === importedMonster.name);
+                    if (existingIndex !== -1) {
+                        monsters[existingIndex] = importedMonster;
+                    } else {
+                        monsters.push(importedMonster);
+                    }
+                });
+            }
         }
 
         // Save to localStorage
         saveRegions();
         saveEncounters();
+        saveMonsters();
 
         // Refresh UI
         populateRegionSelect();
 
-        statusMsg.textContent = `Import successful! ${regions.length} regions and ${encounters.length} encounters now in database.`;
+        statusMsg.textContent = `Import successful! ${regions.length} regions, ${encounters.length} encounters, and ${monsters.length} monsters now in database.`;
         statusMsg.className = 'status-message success active';
 
         // Reset file input
@@ -1826,10 +3261,11 @@ function executeImport() {
  */
 function exportData() {
     const exportData = {
-        version: '1.0',
+        version: '1.1',
         exportDate: new Date().toISOString(),
         regions: regions,
-        encounters: encounters
+        encounters: encounters,
+        monsters: monsters
     };
 
     const dataStr = JSON.stringify(exportData, null, 2);
