@@ -1,0 +1,496 @@
+{
+  "monsters": [
+    {
+      "name": "Wolf",
+      "size": "Medium",
+      "type": "beast",
+      "subtype": null,
+      "alignment": "unaligned",
+      "armor_class": 13,
+      "hit_points": {
+        "average": 11,
+        "formula": "2d8 + 2"
+      },
+      "speed": {
+        "walk": 40
+      },
+      "ability_scores": {
+        "str": 12,
+        "dex": 15,
+        "con": 12,
+        "int": 3,
+        "wis": 12,
+        "cha": 6
+      },
+      "skills": {
+        "perception": 3,
+        "stealth": 4
+      },
+      "senses": {
+        "passive_perception": 13
+      },
+      "languages": [],
+      "challenge_rating": 0.25,
+      "experience_points": 50,
+      "special_traits": [
+        {
+          "name": "Keen Hearing and Smell",
+          "description": "The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+        },
+        {
+          "name": "Pack Tactics",
+          "description": "The wolf has advantage on an attack roll against a creature if at least one of the wolf's allies is within 5 feet of the creature and the ally isn't incapacitated."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone."
+        }
+      ]
+    },
+    {
+      "name": "Goblin",
+      "size": "Small",
+      "type": "humanoid",
+      "subtype": "goblinoid",
+      "alignment": "neutral evil",
+      "armor_class": 15,
+      "hit_points": {
+        "average": 7,
+        "formula": "2d6"
+      },
+      "speed": {
+        "walk": 30
+      },
+      "ability_scores": {
+        "str": 8,
+        "dex": 14,
+        "con": 10,
+        "int": 10,
+        "wis": 8,
+        "cha": 8
+      },
+      "skills": {
+        "stealth": 6
+      },
+      "senses": {
+        "darkvision": 60,
+        "passive_perception": 9
+      },
+      "languages": ["Common", "Goblin"],
+      "challenge_rating": 0.25,
+      "experience_points": 50,
+      "special_traits": [
+        {
+          "name": "Nimble Escape",
+          "description": "The goblin can take the Disengage or Hide action as a bonus action on each of its turns."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Scimitar",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
+        },
+        {
+          "name": "Shortbow",
+          "description": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
+        }
+      ]
+    },
+    {
+      "name": "Bandit",
+      "size": "Medium",
+      "type": "humanoid",
+      "subtype": "any race",
+      "alignment": "any non-lawful alignment",
+      "armor_class": 12,
+      "hit_points": {
+        "average": 11,
+        "formula": "2d8 + 2"
+      },
+      "speed": {
+        "walk": 30
+      },
+      "ability_scores": {
+        "str": 11,
+        "dex": 12,
+        "con": 12,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "senses": {
+        "passive_perception": 10
+      },
+      "languages": ["any one language (usually Common)"],
+      "challenge_rating": 0.125,
+      "experience_points": 25,
+      "actions": [
+        {
+          "name": "Scimitar",
+          "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) slashing damage."
+        },
+        {
+          "name": "Light Crossbow",
+          "description": "Ranged Weapon Attack: +3 to hit, range 80/320 ft., one target. Hit: 5 (1d8 + 1) piercing damage."
+        }
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "size": "Medium",
+      "type": "undead",
+      "subtype": null,
+      "alignment": "lawful evil",
+      "armor_class": 13,
+      "hit_points": {
+        "average": 13,
+        "formula": "2d8 + 4"
+      },
+      "speed": {
+        "walk": 30
+      },
+      "ability_scores": {
+        "str": 10,
+        "dex": 14,
+        "con": 15,
+        "int": 6,
+        "wis": 8,
+        "cha": 5
+      },
+      "damage_vulnerabilities": ["bludgeoning"],
+      "damage_immunities": ["poison"],
+      "condition_immunities": ["exhaustion", "poisoned"],
+      "senses": {
+        "darkvision": 60,
+        "passive_perception": 9
+      },
+      "languages": ["understands all languages it spoke in life but can't speak"],
+      "challenge_rating": 0.25,
+      "experience_points": 50,
+      "actions": [
+        {
+          "name": "Shortsword",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
+        },
+        {
+          "name": "Shortbow",
+          "description": "Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage."
+        }
+      ]
+    },
+    {
+      "name": "Zombie",
+      "size": "Medium",
+      "type": "undead",
+      "subtype": null,
+      "alignment": "neutral evil",
+      "armor_class": 8,
+      "hit_points": {
+        "average": 22,
+        "formula": "3d8 + 9"
+      },
+      "speed": {
+        "walk": 20
+      },
+      "ability_scores": {
+        "str": 13,
+        "dex": 6,
+        "con": 16,
+        "int": 3,
+        "wis": 6,
+        "cha": 5
+      },
+      "saving_throws": {
+        "wis": 0
+      },
+      "damage_immunities": ["poison"],
+      "condition_immunities": ["poisoned"],
+      "senses": {
+        "darkvision": 60,
+        "passive_perception": 8
+      },
+      "languages": ["understands the languages it spoke in life but can't speak"],
+      "challenge_rating": 0.25,
+      "experience_points": 50,
+      "special_traits": [
+        {
+          "name": "Undead Fortitude",
+          "description": "If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Slam",
+          "description": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage."
+        }
+      ]
+    },
+    {
+      "name": "Giant Spider",
+      "size": "Large",
+      "type": "beast",
+      "subtype": null,
+      "alignment": "unaligned",
+      "armor_class": 14,
+      "hit_points": {
+        "average": 26,
+        "formula": "4d10 + 4"
+      },
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "ability_scores": {
+        "str": 14,
+        "dex": 16,
+        "con": 12,
+        "int": 2,
+        "wis": 11,
+        "cha": 4
+      },
+      "skills": {
+        "stealth": 7
+      },
+      "senses": {
+        "blindsight": 10,
+        "darkvision": 60,
+        "passive_perception": 10
+      },
+      "languages": [],
+      "challenge_rating": 1,
+      "experience_points": 200,
+      "special_traits": [
+        {
+          "name": "Spider Climb",
+          "description": "The spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+        },
+        {
+          "name": "Web Sense",
+          "description": "While in contact with a web, the spider knows the exact location of any other creature in contact with the same web."
+        },
+        {
+          "name": "Web Walker",
+          "description": "The spider ignores movement restrictions caused by webbing."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one creature. Hit: 7 (1d8 + 3) piercing damage, and the target must make a DC 11 Constitution saving throw, taking 9 (2d8) poison damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 hit points, the target is stable but poisoned for 1 hour, even after regaining hit points, and is paralyzed while poisoned in this way."
+        },
+        {
+          "name": "Web (Recharge 5-6)",
+          "description": "Ranged Weapon Attack: +5 to hit, range 30/60 ft., one creature. Hit: The target is restrained by webbing. As an action, the restrained target can make a DC 12 Strength check, bursting the webbing on a success. The webbing can also be attacked and destroyed (AC 10; hp 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage)."
+        }
+      ]
+    },
+    {
+      "name": "Goblin Boss",
+      "size": "Small",
+      "type": "humanoid",
+      "subtype": "goblinoid",
+      "alignment": "neutral evil",
+      "armor_class": 17,
+      "hit_points": {
+        "average": 21,
+        "formula": "6d6"
+      },
+      "speed": {
+        "walk": 30
+      },
+      "ability_scores": {
+        "str": 10,
+        "dex": 14,
+        "con": 10,
+        "int": 10,
+        "wis": 8,
+        "cha": 10
+      },
+      "skills": {
+        "stealth": 6
+      },
+      "senses": {
+        "darkvision": 60,
+        "passive_perception": 9
+      },
+      "languages": ["Common", "Goblin"],
+      "challenge_rating": 1,
+      "experience_points": 200,
+      "special_traits": [
+        {
+          "name": "Nimble Escape",
+          "description": "The goblin can take the Disengage or Hide action as a bonus action on each of its turns."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "description": "The goblin makes two attacks with its scimitar. The second attack has disadvantage."
+        },
+        {
+          "name": "Scimitar",
+          "description": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage."
+        },
+        {
+          "name": "Javelin",
+          "description": "Melee or Ranged Weapon Attack: +2 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 3 (1d6) piercing damage."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Redirect Attack",
+          "description": "When a creature the goblin can see targets it with an attack, the goblin chooses another goblin within 5 feet of it. The two goblins swap places, and the chosen goblin becomes the target instead."
+        }
+      ]
+    },
+    {
+      "name": "Orc",
+      "size": "Medium",
+      "type": "humanoid",
+      "subtype": "orc",
+      "alignment": "chaotic evil",
+      "armor_class": 13,
+      "hit_points": {
+        "average": 15,
+        "formula": "2d8 + 6"
+      },
+      "speed": {
+        "walk": 30
+      },
+      "ability_scores": {
+        "str": 16,
+        "dex": 12,
+        "con": 16,
+        "int": 7,
+        "wis": 11,
+        "cha": 10
+      },
+      "skills": {
+        "intimidation": 2
+      },
+      "senses": {
+        "darkvision": 60,
+        "passive_perception": 10
+      },
+      "languages": ["Common", "Orc"],
+      "challenge_rating": 0.5,
+      "experience_points": 100,
+      "special_traits": [
+        {
+          "name": "Aggressive",
+          "description": "As a bonus action, the orc can move up to its speed toward a hostile creature that it can see."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Greataxe",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 9 (1d12 + 3) slashing damage."
+        },
+        {
+          "name": "Javelin",
+          "description": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 6 (1d6 + 3) piercing damage."
+        }
+      ]
+    },
+    {
+      "name": "Ogre",
+      "size": "Large",
+      "type": "giant",
+      "subtype": null,
+      "alignment": "chaotic evil",
+      "armor_class": 11,
+      "hit_points": {
+        "average": 59,
+        "formula": "7d10 + 21"
+      },
+      "speed": {
+        "walk": 40
+      },
+      "ability_scores": {
+        "str": 19,
+        "dex": 8,
+        "con": 16,
+        "int": 5,
+        "wis": 7,
+        "cha": 7
+      },
+      "senses": {
+        "darkvision": 60,
+        "passive_perception": 8
+      },
+      "languages": ["Common", "Giant"],
+      "challenge_rating": 2,
+      "experience_points": 450,
+      "actions": [
+        {
+          "name": "Greatclub",
+          "description": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) bludgeoning damage."
+        },
+        {
+          "name": "Javelin",
+          "description": "Melee or Ranged Weapon Attack: +6 to hit, reach 5 ft. or range 30/120 ft., one target. Hit: 11 (2d6 + 4) piercing damage."
+        }
+      ]
+    },
+    {
+      "name": "Bandit Captain",
+      "size": "Medium",
+      "type": "humanoid",
+      "subtype": "any race",
+      "alignment": "any non-lawful alignment",
+      "armor_class": 15,
+      "hit_points": {
+        "average": 65,
+        "formula": "10d8 + 20"
+      },
+      "speed": {
+        "walk": 30
+      },
+      "ability_scores": {
+        "str": 15,
+        "dex": 16,
+        "con": 14,
+        "int": 14,
+        "wis": 11,
+        "cha": 14
+      },
+      "saving_throws": {
+        "str": 4,
+        "dex": 5,
+        "wis": 2
+      },
+      "skills": {
+        "athletics": 4,
+        "deception": 4
+      },
+      "senses": {
+        "passive_perception": 10
+      },
+      "languages": ["any two languages"],
+      "challenge_rating": 2,
+      "experience_points": 450,
+      "actions": [
+        {
+          "name": "Multiattack",
+          "description": "The captain makes three melee attacks: two with its scimitar and one with its dagger. Or the captain makes two ranged attacks with its daggers."
+        },
+        {
+          "name": "Scimitar",
+          "description": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage."
+        },
+        {
+          "name": "Dagger",
+          "description": "Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Parry",
+          "description": "The captain adds 2 to its AC against one melee attack that would hit it. To do so, the captain must see the attacker and be wielding a melee weapon."
+        }
+      ]
+    }
+  ]
+}

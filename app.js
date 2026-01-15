@@ -3,12 +3,14 @@
 // Application state
 let regions = [];
 let encounters = [];
+let monsters = [];
 let currentEncounter = null;
 
 // Storage keys
 const STORAGE_KEYS = {
     REGIONS: 'dnd_encounter_regions',
     ENCOUNTERS: 'dnd_encounter_encounters',
+    MONSTERS: 'dnd_encounter_monsters',
     INITIALIZED: 'dnd_encounter_initialized'
 };
 
@@ -65,28 +67,49 @@ function saveEncounters() {
 }
 
 /**
+ * Save monsters to localStorage
+ */
+function saveMonsters() {
+    if (!isLocalStorageAvailable()) {
+        console.error('localStorage is not available');
+        return false;
+    }
+    try {
+        localStorage.setItem(STORAGE_KEYS.MONSTERS, JSON.stringify(monsters));
+        return true;
+    } catch (error) {
+        console.error('Error saving monsters:', error);
+        return false;
+    }
+}
+
+/**
  * Initialize localStorage from JSON files (first-time setup)
  */
 async function initializeFromJSON() {
     try {
-        const [regionsResponse, encountersResponse] = await Promise.all([
+        const [regionsResponse, encountersResponse, monstersResponse] = await Promise.all([
             fetch('data/regions.json'),
-            fetch('data/encounters.json')
+            fetch('data/encounters.json'),
+            fetch('data/monsters.json')
         ]);
 
-        if (!regionsResponse.ok || !encountersResponse.ok) {
+        if (!regionsResponse.ok || !encountersResponse.ok || !monstersResponse.ok) {
             throw new Error('Failed to fetch data files');
         }
 
         const regionsData = await regionsResponse.json();
         const encountersData = await encountersResponse.json();
+        const monstersData = await monstersResponse.json();
 
         regions = regionsData.regions;
         encounters = encountersData.encounters;
+        monsters = monstersData.monsters;
 
         // Save to localStorage
         saveRegions();
         saveEncounters();
+        saveMonsters();
         localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
 
         return true;
@@ -108,6 +131,7 @@ async function resetToDefaults() {
         // Clear localStorage
         localStorage.removeItem(STORAGE_KEYS.REGIONS);
         localStorage.removeItem(STORAGE_KEYS.ENCOUNTERS);
+        localStorage.removeItem(STORAGE_KEYS.MONSTERS);
         localStorage.removeItem(STORAGE_KEYS.INITIALIZED);
 
         // Reload from JSON
@@ -151,10 +175,12 @@ async function loadData() {
             // Load from localStorage
             const regionsData = localStorage.getItem(STORAGE_KEYS.REGIONS);
             const encountersData = localStorage.getItem(STORAGE_KEYS.ENCOUNTERS);
+            const monstersData = localStorage.getItem(STORAGE_KEYS.MONSTERS);
 
-            if (regionsData && encountersData) {
+            if (regionsData && encountersData && monstersData) {
                 regions = JSON.parse(regionsData);
                 encounters = JSON.parse(encountersData);
+                monsters = JSON.parse(monstersData);
                 populateRegionSelect();
                 return;
             } else {
@@ -391,7 +417,25 @@ function displayEncounter() {
         monstersList.innerHTML = '';
         currentEncounter.monsters.forEach(monster => {
             const li = document.createElement('li');
-            li.innerHTML = `<strong>${monster.count}x ${monster.name}</strong> <span class="cr-tag">(CR ${monster.cr})</span>`;
+
+            // Create clickable monster name
+            const monsterLink = document.createElement('span');
+            monsterLink.className = 'monster-name-link';
+            monsterLink.textContent = monster.name;
+            monsterLink.onclick = () => openMonsterStatBlock(monster.name);
+
+            // Build the list item
+            const countText = document.createTextNode(`${monster.count}x `);
+            const crTag = document.createElement('span');
+            crTag.className = 'cr-tag';
+            crTag.textContent = ` (CR ${monster.cr})`;
+
+            const strong = document.createElement('strong');
+            strong.appendChild(countText);
+            strong.appendChild(monsterLink);
+
+            li.appendChild(strong);
+            li.appendChild(crTag);
             monstersList.appendChild(li);
         });
 
@@ -518,6 +562,203 @@ function handleConfirmOk() {
         currentConfirmCallback();
     }
     closeConfirmModal();
+}
+
+// ============================================================================
+// MONSTER STAT BLOCK FUNCTIONS
+// ============================================================================
+
+/**
+ * Open monster stat block modal
+ */
+function openMonsterStatBlock(monsterName) {
+    // Look up monster in database
+    const monster = monsters.find(m => m.name === monsterName);
+
+    if (!monster) {
+        // Monster not found - show "not available" message
+        const html = `
+            <div class="stat-block-unavailable">
+                <p><strong>Stat block not available</strong></p>
+                <p>No stat block data found for "${monsterName}".</p>
+            </div>
+        `;
+        openModal(monsterName, html, null);
+        return;
+    }
+
+    // Build stat block HTML
+    const html = buildStatBlockHTML(monster);
+    openModal(monster.name, html, null);
+}
+
+/**
+ * Build D&D 5e stat block HTML
+ */
+function buildStatBlockHTML(monster) {
+    // Helper function to calculate ability modifier
+    const getModifier = (score) => {
+        const mod = Math.floor((score - 10) / 2);
+        return mod >= 0 ? `+${mod}` : `${mod}`;
+    };
+
+    // Start building HTML
+    let html = '<div class="stat-block">';
+
+    // Header: Size, Type, Alignment
+    html += `<div class="stat-block-header">`;
+    html += `<em>${monster.size} ${monster.type}${monster.subtype ? ` (${monster.subtype})` : ''}, ${monster.alignment}</em>`;
+    html += `</div>`;
+
+    html += `<div class="stat-block-divider"></div>`;
+
+    // Armor Class
+    html += `<div class="stat-block-line"><strong>Armor Class</strong> ${monster.armor_class}</div>`;
+
+    // Hit Points
+    html += `<div class="stat-block-line"><strong>Hit Points</strong> ${monster.hit_points.average} (${monster.hit_points.formula})</div>`;
+
+    // Speed
+    html += `<div class="stat-block-line"><strong>Speed</strong> ${formatSpeed(monster.speed)}</div>`;
+
+    html += `<div class="stat-block-divider"></div>`;
+
+    // Ability Scores
+    html += `<table class="stat-block-abilities">`;
+    html += `<tr>`;
+    html += `<th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th>`;
+    html += `</tr>`;
+    html += `<tr>`;
+    html += `<td>${monster.ability_scores.str} (${getModifier(monster.ability_scores.str)})</td>`;
+    html += `<td>${monster.ability_scores.dex} (${getModifier(monster.ability_scores.dex)})</td>`;
+    html += `<td>${monster.ability_scores.con} (${getModifier(monster.ability_scores.con)})</td>`;
+    html += `<td>${monster.ability_scores.int} (${getModifier(monster.ability_scores.int)})</td>`;
+    html += `<td>${monster.ability_scores.wis} (${getModifier(monster.ability_scores.wis)})</td>`;
+    html += `<td>${monster.ability_scores.cha} (${getModifier(monster.ability_scores.cha)})</td>`;
+    html += `</tr>`;
+    html += `</table>`;
+
+    html += `<div class="stat-block-divider"></div>`;
+
+    // Saving Throws (optional)
+    if (monster.saving_throws && Object.keys(monster.saving_throws).length > 0) {
+        const saves = Object.entries(monster.saving_throws)
+            .map(([ability, bonus]) => `${ability.toUpperCase()} ${bonus >= 0 ? '+' : ''}${bonus}`)
+            .join(', ');
+        html += `<div class="stat-block-line"><strong>Saving Throws</strong> ${saves}</div>`;
+    }
+
+    // Skills (optional)
+    if (monster.skills && Object.keys(monster.skills).length > 0) {
+        const skills = Object.entries(monster.skills)
+            .map(([skill, bonus]) => `${skill.charAt(0).toUpperCase() + skill.slice(1)} ${bonus >= 0 ? '+' : ''}${bonus}`)
+            .join(', ');
+        html += `<div class="stat-block-line"><strong>Skills</strong> ${skills}</div>`;
+    }
+
+    // Damage Vulnerabilities (optional)
+    if (monster.damage_vulnerabilities && monster.damage_vulnerabilities.length > 0) {
+        html += `<div class="stat-block-line"><strong>Damage Vulnerabilities</strong> ${monster.damage_vulnerabilities.join(', ')}</div>`;
+    }
+
+    // Damage Resistances (optional)
+    if (monster.damage_resistances && monster.damage_resistances.length > 0) {
+        html += `<div class="stat-block-line"><strong>Damage Resistances</strong> ${monster.damage_resistances.join(', ')}</div>`;
+    }
+
+    // Damage Immunities (optional)
+    if (monster.damage_immunities && monster.damage_immunities.length > 0) {
+        html += `<div class="stat-block-line"><strong>Damage Immunities</strong> ${monster.damage_immunities.join(', ')}</div>`;
+    }
+
+    // Condition Immunities (optional)
+    if (monster.condition_immunities && monster.condition_immunities.length > 0) {
+        html += `<div class="stat-block-line"><strong>Condition Immunities</strong> ${monster.condition_immunities.join(', ')}</div>`;
+    }
+
+    // Senses
+    if (monster.senses) {
+        const senses = [];
+        if (monster.senses.blindsight) senses.push(`blindsight ${monster.senses.blindsight} ft.`);
+        if (monster.senses.darkvision) senses.push(`darkvision ${monster.senses.darkvision} ft.`);
+        if (monster.senses.tremorsense) senses.push(`tremorsense ${monster.senses.tremorsense} ft.`);
+        if (monster.senses.truesight) senses.push(`truesight ${monster.senses.truesight} ft.`);
+        if (monster.senses.passive_perception) senses.push(`passive Perception ${monster.senses.passive_perception}`);
+        html += `<div class="stat-block-line"><strong>Senses</strong> ${senses.join(', ')}</div>`;
+    }
+
+    // Languages
+    const languages = monster.languages && monster.languages.length > 0
+        ? monster.languages.join(', ')
+        : '—';
+    html += `<div class="stat-block-line"><strong>Languages</strong> ${languages}</div>`;
+
+    // Challenge Rating
+    html += `<div class="stat-block-line"><strong>Challenge</strong> ${monster.challenge_rating} (${monster.experience_points.toLocaleString()} XP)</div>`;
+
+    html += `<div class="stat-block-divider"></div>`;
+
+    // Special Traits (optional)
+    if (monster.special_traits && monster.special_traits.length > 0) {
+        monster.special_traits.forEach(trait => {
+            html += `<div class="stat-block-trait">`;
+            html += `<strong>${trait.name}.</strong> ${trait.description}`;
+            html += `</div>`;
+        });
+        html += `<div class="stat-block-divider"></div>`;
+    }
+
+    // Actions
+    if (monster.actions && monster.actions.length > 0) {
+        html += `<div class="stat-block-section-title">Actions</div>`;
+        monster.actions.forEach(action => {
+            html += `<div class="stat-block-trait">`;
+            html += `<strong>${action.name}.</strong> ${action.description}`;
+            html += `</div>`;
+        });
+    }
+
+    // Reactions (optional)
+    if (monster.reactions && monster.reactions.length > 0) {
+        html += `<div class="stat-block-divider"></div>`;
+        html += `<div class="stat-block-section-title">Reactions</div>`;
+        monster.reactions.forEach(reaction => {
+            html += `<div class="stat-block-trait">`;
+            html += `<strong>${reaction.name}.</strong> ${reaction.description}`;
+            html += `</div>`;
+        });
+    }
+
+    // Legendary Actions (optional)
+    if (monster.legendary_actions && monster.legendary_actions.actions.length > 0) {
+        html += `<div class="stat-block-divider"></div>`;
+        html += `<div class="stat-block-section-title">Legendary Actions</div>`;
+        if (monster.legendary_actions.description) {
+            html += `<div class="stat-block-trait">${monster.legendary_actions.description}</div>`;
+        }
+        monster.legendary_actions.actions.forEach(action => {
+            html += `<div class="stat-block-trait">`;
+            html += `<strong>${action.name}.</strong> ${action.description}`;
+            html += `</div>`;
+        });
+    }
+
+    html += `</div>`; // Close stat-block
+
+    return html;
+}
+
+/**
+ * Format speed object into readable string
+ */
+function formatSpeed(speed) {
+    const parts = [];
+    if (speed.walk) parts.push(`${speed.walk} ft.`);
+    if (speed.fly) parts.push(`fly ${speed.fly} ft.`);
+    if (speed.swim) parts.push(`swim ${speed.swim} ft.`);
+    if (speed.climb) parts.push(`climb ${speed.climb} ft.`);
+    if (speed.burrow) parts.push(`burrow ${speed.burrow} ft.`);
+    return parts.join(', ');
 }
 
 // ============================================================================

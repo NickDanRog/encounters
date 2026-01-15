@@ -874,3 +874,169 @@ footer {
         align-items: flex-start;
     }
 }
+
+/* ============================================================================
+   MONSTER STAT BLOCKS
+   ============================================================================ */
+
+/* Clickable monster name link */
+.monster-name-link {
+    color: #8b4513;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.monster-name-link:hover {
+    color: #d2691e;
+}
+
+/* Stat block container - D&D 5e style */
+.stat-block {
+    font-family: 'Book Antiqua', 'Palatino Linotype', Georgia, serif;
+    background: linear-gradient(to bottom, #f4e8d8 0%, #f0e4d4 100%);
+    border: 2px solid #9c2b1b;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 0;
+    color: #333;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* Header: Size, Type, Alignment */
+.stat-block-header {
+    text-align: center;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    color: #5a3825;
+}
+
+/* Decorative divider line */
+.stat-block-divider {
+    height: 2px;
+    background: linear-gradient(to right, transparent, #9c2b1b 20%, #9c2b1b 80%, transparent);
+    margin: 8px 0;
+}
+
+/* Basic stat line (AC, HP, Speed, etc.) */
+.stat-block-line {
+    margin: 4px 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.stat-block-line strong {
+    color: #5a3825;
+}
+
+/* Ability scores table */
+.stat-block-abilities {
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 0.9rem;
+}
+
+.stat-block-abilities th {
+    color: #5a3825;
+    font-weight: bold;
+    padding: 4px;
+    border-bottom: 1px solid #9c2b1b;
+}
+
+.stat-block-abilities td {
+    padding: 6px 4px;
+    color: #333;
+}
+
+/* Section titles (Actions, Reactions, etc.) */
+.stat-block-section-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #9c2b1b;
+    margin: 12px 0 6px 0;
+    border-bottom: 1px solid #9c2b1b;
+    padding-bottom: 2px;
+}
+
+/* Individual traits/actions/reactions */
+.stat-block-trait {
+    margin: 8px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.stat-block-trait strong {
+    color: #5a3825;
+    font-style: italic;
+}
+
+/* "Stat block not available" message */
+.stat-block-unavailable {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.stat-block-unavailable p {
+    margin: 10px 0;
+}
+
+.stat-block-unavailable strong {
+    font-size: 1.2rem;
+    color: #9c2b1b;
+}
+
+/* Scrollbar styling for stat block */
+.stat-block::-webkit-scrollbar {
+    width: 8px;
+}
+
+.stat-block::-webkit-scrollbar-track {
+    background: #e8dcc8;
+    border-radius: 4px;
+}
+
+.stat-block::-webkit-scrollbar-thumb {
+    background: #9c2b1b;
+    border-radius: 4px;
+}
+
+.stat-block::-webkit-scrollbar-thumb:hover {
+    background: #7a1f14;
+}
+
+/* Responsive adjustments for stat blocks */
+@media (max-width: 768px) {
+    .stat-block {
+        padding: 15px;
+        max-height: 60vh;
+        font-size: 0.95rem;
+    }
+
+    .stat-block-abilities {
+        font-size: 0.85rem;
+    }
+
+    .stat-block-abilities th,
+    .stat-block-abilities td {
+        padding: 3px 2px;
+    }
+
+    .stat-block-line,
+    .stat-block-trait {
+        font-size: 0.85rem;
+    }
+
+    .stat-block-section-title {
+        font-size: 1rem;
+    }
+
+    .monster-name-link {
+        font-size: 0.95rem;
+    }
+}
