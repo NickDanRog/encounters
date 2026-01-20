@@ -1928,10 +1928,39 @@ function openEncounterManagement() {
 /**
  * Open monster management view
  */
-function openMonsterManagement() {
+// Pagination state for monster management
+let monsterManagementState = {
+    currentPage: 1,
+    itemsPerPage: 50,
+    searchTerm: ''
+};
+
+function openMonsterManagement(page = 1) {
+    monsterManagementState.currentPage = page;
+
+    // Filter monsters by search term
+    const searchTerm = monsterManagementState.searchTerm.toLowerCase();
+    const filteredMonsters = monsters.filter(monster => {
+        if (!searchTerm) return true;
+        const text = `${monster.name} ${monster.size} ${monster.type} ${monster.subtype || ''} ${monster.challenge_rating}`.toLowerCase();
+        return text.includes(searchTerm);
+    });
+
+    // Calculate pagination
+    const totalMonsters = filteredMonsters.length;
+    const totalPages = Math.ceil(totalMonsters / monsterManagementState.itemsPerPage);
+    const startIndex = (page - 1) * monsterManagementState.itemsPerPage;
+    const endIndex = Math.min(startIndex + monsterManagementState.itemsPerPage, totalMonsters);
+    const monstersToDisplay = filteredMonsters.slice(startIndex, endIndex);
+
     let tableHTML = `
         <div class="search-box">
-            <input type="text" id="monster-search" placeholder="Search monsters..." onkeyup="filterMonsterTable()">
+            <input type="text" id="monster-search" placeholder="Search monsters..."
+                   value="${monsterManagementState.searchTerm}"
+                   onkeyup="updateMonsterSearch(this.value)">
+        </div>
+        <div class="pagination-info">
+            Showing ${totalMonsters > 0 ? startIndex + 1 : 0}-${endIndex} of ${totalMonsters} monsters
         </div>
         <table class="management-table">
             <thead>
@@ -1946,7 +1975,7 @@ function openMonsterManagement() {
             <tbody id="monster-table-body">
     `;
 
-    monsters.forEach(monster => {
+    monstersToDisplay.forEach(monster => {
         tableHTML += `
             <tr data-monster-id="${monster.name}">
                 <td>${monster.name}</td>
@@ -1964,6 +1993,65 @@ function openMonsterManagement() {
     tableHTML += `
             </tbody>
         </table>
+    `;
+
+    // Add pagination controls if needed
+    if (totalPages > 1) {
+        tableHTML += `<div class="pagination">`;
+
+        // Previous button
+        if (page > 1) {
+            tableHTML += `<button class="pagination-btn" onclick="openMonsterManagement(${page - 1})">« Previous</button>`;
+        } else {
+            tableHTML += `<button class="pagination-btn" disabled>« Previous</button>`;
+        }
+
+        // Page numbers
+        const maxPageButtons = 7;
+        let startPage = Math.max(1, page - Math.floor(maxPageButtons / 2));
+        let endPage = Math.min(totalPages, startPage + maxPageButtons - 1);
+
+        // Adjust start if we're near the end
+        if (endPage - startPage < maxPageButtons - 1) {
+            startPage = Math.max(1, endPage - maxPageButtons + 1);
+        }
+
+        // First page + ellipsis
+        if (startPage > 1) {
+            tableHTML += `<button class="pagination-btn" onclick="openMonsterManagement(1)">1</button>`;
+            if (startPage > 2) {
+                tableHTML += `<span class="pagination-ellipsis">...</span>`;
+            }
+        }
+
+        // Page number buttons
+        for (let i = startPage; i <= endPage; i++) {
+            if (i === page) {
+                tableHTML += `<button class="pagination-btn active">${i}</button>`;
+            } else {
+                tableHTML += `<button class="pagination-btn" onclick="openMonsterManagement(${i})">${i}</button>`;
+            }
+        }
+
+        // Ellipsis + last page
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                tableHTML += `<span class="pagination-ellipsis">...</span>`;
+            }
+            tableHTML += `<button class="pagination-btn" onclick="openMonsterManagement(${totalPages})">${totalPages}</button>`;
+        }
+
+        // Next button
+        if (page < totalPages) {
+            tableHTML += `<button class="pagination-btn" onclick="openMonsterManagement(${page + 1})">Next »</button>`;
+        } else {
+            tableHTML += `<button class="pagination-btn" disabled>Next »</button>`;
+        }
+
+        tableHTML += `</div>`;
+    }
+
+    tableHTML += `
         <div style="margin-top: 20px;">
             <button class="btn btn-primary" onclick="openMonsterForm()">+ Create Monster</button>
         </div>
@@ -1974,16 +2062,12 @@ function openMonsterManagement() {
 }
 
 /**
- * Filter monster table based on search
+ * Update monster search and refresh display
  */
-function filterMonsterTable() {
-    const searchTerm = document.getElementById('monster-search').value.toLowerCase();
-    const rows = document.querySelectorAll('#monster-table-body tr');
-
-    rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(searchTerm) ? '' : 'none';
-    });
+function updateMonsterSearch(searchTerm) {
+    monsterManagementState.searchTerm = searchTerm;
+    monsterManagementState.currentPage = 1; // Reset to first page on new search
+    openMonsterManagement(1);
 }
 
 /**
@@ -2026,7 +2110,7 @@ function deleteMonster(monsterName) {
                 saveMonsters();
                 closeConfirmModal();
                 closeModal(); // Close management view
-                setTimeout(() => openMonsterManagement(), 300); // Reopen to show updated list
+                setTimeout(() => openMonsterManagement(monsterManagementState.currentPage), 300); // Reopen to show updated list
             }
         }
     );
